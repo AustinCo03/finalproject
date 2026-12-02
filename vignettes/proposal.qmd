@@ -2,6 +2,7 @@
 title: "BST 260 Final Project Proposal"
 author: "Austin Cortes"
 format: html
+bibliography: refs.bib
 ---
 
 **To:** BST260 Teaching Team, Fall 2026
