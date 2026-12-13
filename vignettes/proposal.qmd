@@ -25,8 +25,13 @@ Etiology status: Some outbreaks involve multiple agents or unknown etiologies.
 
 ## Dataset 2 - NHANES data
 
+Previous research using NHANES III has identified an association between lower concentrations of free bioavailable testosterone and higher odds of diabetes among adult men [@Selvin 2007]. Additionally, higher levels of physical activity have been associated with lower incidence of type 2 diabetes [@Smith2016]. These findings are what provide my motivation for investigating how testosterone concentrations and physical activity are jointly associated with diabetes status.
+
 The question I would like to investigate for `NHANES` is: Among U.S. adult men, how are serum testosterone concentrations and physical activity associated with the odds of self-reported diabetes, after accounting for age, BMI, and other relevant characteristics? Similar to `waterborne`, this may evolve a bit over time, but this will be my starting point.
 
 **Possible limitations**
 The cross-sectional nature of NHANES prevents establishing temporal relationships between testosterone concentrations, physical activity, and diabetes status. Second, missing testosterone measurements and other incomplete observations may reduce the effective sample size and statistical power. Additionally, diabetes status and physical activity are self-reported, potentially introducing misclassification and reporting bias. Finally, although the analysis will adjust for relevant characteristics, residual confounding may remain. The use of a resampled NHANES teaching dataset also limits the generalizability of the findings.
+
+
+## References
 
