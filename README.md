@@ -2,7 +2,7 @@
 
 **Austin Cortes**
 
-[AustinCo03.github.io/finalproject](https://github.com/AustinCo03/finalproject)
+[AustinCo03.github.io/finalproject](https://austinco03.github.io/finalproject/)
 
 BST 260, fall 2026
 
@@ -10,7 +10,7 @@ BST 260, fall 2026
 
 This project aims to explore two public health questions using publicly available datasets from the CDC. With the skills and strategies I have learned in BST 260, as well as some from other classes, I investigate foodborne disease outbreak etiology and the prevalence of diabetes among adult men.
 
-## 1. foodbourne disease outbreaks 
+## 1. foodborne disease outbreaks
 
 Question of interest:
 Among reported US foodborne disease outbreaks with identified food category, how does the IFSAC (Interagency Food Safety Analytics Collaboration) food category relate to the probability of having a confirmed etiology?
@@ -25,16 +25,12 @@ Using the NHANES dataset, I look into these associations while accounting for ag
 
 ## relevant links:
 
-- [project proposal] (articles/proposal.html)
-  
-- [GitHub repository] (https://github.com/AustinCo03/finalproject)
+- [project proposal](https://austinco03.github.io/finalproject/articles/proposal.html)
+
+- [GitHub repository](https://github.com/AustinCo03/finalproject)
 
 ## data sources:
 
-- [CDC National Outbreak Reporting System (NORS)] (https://www.cdc.gov/nors/)
+- [CDC National Outbreak Reporting System (NORS)](https://www.cdc.gov/nors/)
 
-- [National Health and Nutrition Examination Survey (NHANES)] (https://www.cdc.gov/nchs/nhanes/)
-
-
-
-
+- [National Health and Nutrition Examination Survey (NHANES)](https://www.cdc.gov/nchs/nhanes/)

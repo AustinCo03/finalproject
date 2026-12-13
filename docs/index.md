@@ -1,17 +1,51 @@
-# finalproject
+# BST 260 final project - Investigating public health outcomes
 
-Instructions and template for projects for 2026 HSPH BST260
+**Austin Cortes**
 
-Your project will be a working GitHub pages site that presents your
-interpretation of features of public health datasets.
+[AustinCo03.github.io/finalproject](https://austinco03.github.io/finalproject/)
 
-Please see
-[instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html)
-to set up the infrastructure for your project and to learn about
-available datasets
+BST 260, fall 2026
 
-Please see [project suggestion
-text](https://vjcitn.github.io/bst260project-template/articles/stubs.html)
-for some suggestions of how you might proceed with project work on
-selected datasets. More content will be added to this page in the near
-future.
+## Overview
+
+This project aims to explore two public health questions using publicly
+available datasets from the CDC. With the skills and strategies I have
+learned in BST 260, as well as some from other classes, I investigate
+foodborne disease outbreak etiology and the prevalence of diabetes among
+adult men.
+
+## 1. foodborne disease outbreaks
+
+Question of interest: Among reported US foodborne disease outbreaks with
+identified food category, how does the IFSAC (Interagency Food Safety
+Analytics Collaboration) food category relate to the probability of
+having a confirmed etiology?
+
+With the use of CDC outbreak surveillance data, I look into whether
+certain food categories are associated with a greater likelihood of
+allowing for the identification of the causative agent (accounting for
+additional factors such as outbreak size and year).
+
+## 2. testosterone, physical activity, and diabetes
+
+Question of interest: Among US adult men, how are serum testosterone
+concentrations and physical activity associated with the odds of
+self-reported diabetes?
+
+Using the NHANES dataset, I look into these associations while
+accounting for age, BMI, and other relevant characteristics.
+
+## relevant links:
+
+- [project
+  proposal](https://austinco03.github.io/finalproject/articles/proposal.html)
+
+- [GitHub repository](https://github.com/AustinCo03/finalproject)
+
+## data sources:
+
+- [CDC National Outbreak Reporting System
+  (NORS)](https://www.cdc.gov/nors/)
+
+- [National Health and Nutrition Examination Survey
+  (NHANES)](https://www.cdc.gov/nchs/nhanes/)

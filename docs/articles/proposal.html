@@ -45,7 +45,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="nav-link" href="https://github.com/AustinCo03/finalproject/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/AustinCo03/finalproject/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -60,7 +60,7 @@
       <p class="author">Austin Cortes</p>
 
 
-      <small class="dont-index">Source: <a href="https://github.com/AustinCo03/finalproject/blob/HEAD/vignettes/proposal.qmd"><code>vignettes/proposal.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/AustinCo03/finalproject/blob/HEAD/vignettes/proposal.qmd" class="external-link"><code>vignettes/proposal.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -72,37 +72,17 @@
     <p><strong>To:</strong> BST260 Teaching Team, Fall 2026</p>
 <section class="section level2"><h2 id="project-proposal">Project Proposal<a class="anchor" aria-label="anchor" href="#project-proposal"></a>
 </h2>
-<section class="level2"><h3 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
+<section class="level2"><h3 id="dataset-1---cdc-data-on-waterborne-illness-waterborne">Dataset 1 - CDC data on waterborne illness (<code>waterborne</code>)<a class="anchor" aria-label="anchor" href="#dataset-1---cdc-data-on-waterborne-illness-waterborne"></a>
 </h3>
-</section><section class="level2"><h3 id="dataset-1---cdc-data-on-waterborne-illness-waterborne">Dataset 1 - CDC data on waterborne illness (waterborne)<a class="anchor" aria-label="anchor" href="#dataset-1---cdc-data-on-waterborne-illness-waterborne"></a>
-</h3>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># library(finalproject)</span></span>
-<span><span class="co"># data("waterborne", package = "finalproject")</span></span>
-<span><span class="co"># library(dplyr)</span></span>
-<span></span>
-<span><span class="co"># waterborne_df &lt;- bind_rows(waterborne)</span></span>
-<span><span class="co"># View(waterborne_df)</span></span></code></pre></div>
-</div>
-</section><section class="level2"><h3 id="dataset-2---nhanes-data">Dataset 2 - NHANES data<a class="anchor" aria-label="anchor" href="#dataset-2---nhanes-data"></a>
-</h3>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># library(finalproject)</span></span>
-<span><span class="co"># View(NHANES)</span></span></code></pre></div>
-</div>
-</section><section class="level2"><h3 id="proposed-analyses">Proposed Analyses<a class="anchor" aria-label="anchor" href="#proposed-analyses"></a>
-</h3>
-<p><strong>waterborne</strong> Among reported U.S. foodborne disease outbreaks with an identified food category, how does IFSAC food category relate to the probability of having a confirmed etiology?</p>
-<p><strong>NHANES</strong> Among U.S. adult men, how are serum testosterone concentrations and physical activity associated with the odds of self-reported diabetes, after accounting for age, BMI, and other relevant characteristics?</p>
-</section><section class="level2"><h3 id="expected-challenges-and-limitations">Expected Challenges and Limitations<a class="anchor" aria-label="anchor" href="#expected-challenges-and-limitations"></a>
-</h3>
-<p><strong>waterborne</strong> To have an ifsac_category, investigators would need information on the food involved. Outbreaks with less conclusive investigations may lack both an identified food category and a confirmed etiology.</p>
+<p>The question I would like to start with for the <code>waterborne</code> dataset is: Among reported U.S. foodborne disease outbreaks with an identified food category, how does IFSAC food category relate to the probability of having a confirmed etiology? This may change a bit over time, but I would like this to be the main motivation.</p>
+<p><strong>Possible limitations</strong> To have an ifsac_category, investigators would need information on the food involved. Outbreaks with less conclusive investigations may lack both an identified food category and a confirmed etiology.</p>
 <p>If we restrict analysis to outbreaks with known food categories, we analyze a selected subset of all foodborne outbreaks. This could influence the relationships observed.</p>
 <p>Confounding: Calendar year, state, and outbreak size could be associated with both food categorization and the likelihood of laboratory confirmation.</p>
 <p>Etiology status: Some outbreaks involve multiple agents or unknown etiologies.</p>
-<p><strong>NHANES</strong> Several limitations are anticipated in this analysis. The cross-sectional nature of NHANES prevents establishing temporal relationships between testosterone concentrations, physical activity, and diabetes status. Second, missing testosterone measurements and other incomplete observations may reduce the effective sample size and statistical power. Additionally, diabetes status and physical activity are self-reported, potentially introducing misclassification and reporting bias. Finally, although the analysis will adjust for relevant characteristics, residual confounding may remain. The use of a resampled NHANES teaching dataset also limits the generalizability of the findings.</p>
+</section><section class="level2"><h3 id="dataset-2---nhanes-data">Dataset 2 - NHANES data<a class="anchor" aria-label="anchor" href="#dataset-2---nhanes-data"></a>
+</h3>
+<p>The question I would like to investigate for <code>NHANES</code> is: Among U.S. adult men, how are serum testosterone concentrations and physical activity associated with the odds of self-reported diabetes, after accounting for age, BMI, and other relevant characteristics? Similar to <code>waterborne</code>, this may evolve a bit over time, but this will be my starting point.</p>
+<p><strong>Possible limitations</strong> The cross-sectional nature of NHANES prevents establishing temporal relationships between testosterone concentrations, physical activity, and diabetes status. Second, missing testosterone measurements and other incomplete observations may reduce the effective sample size and statistical power. Additionally, diabetes status and physical activity are self-reported, potentially introducing misclassification and reporting bias. Finally, although the analysis will adjust for relevant characteristics, residual confounding may remain. The use of a resampled NHANES teaching dataset also limits the generalizability of the findings.</p>
 </section></section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);

@@ -1,4 +1,6 @@
-url: https://github.com/AustinCo03/finalproject
+url: https://austinco03.github.io/finalproject/
 template:
   bootstrap: 5
 
+home:
+  title: "BST 260 | Investigating public health outcomes"
