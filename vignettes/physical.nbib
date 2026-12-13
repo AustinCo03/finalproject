@@ -1,0 +1,109 @@
+PMID- 27747395
+OWN - NLM
+STAT- MEDLINE
+DCOM- 20170828
+LR  - 20250626
+IS  - 1432-0428 (Electronic)
+IS  - 0012-186X (Print)
+IS  - 0012-186X (Linking)
+VI  - 59
+IP  - 12
+DP  - 2016 Dec
+TI  - Physical activity and incident type 2 diabetes mellitus: a systematic review and 
+      dose-response meta-analysis of prospective cohort studies.
+PG  - 2527-2545
+AB  - AIMS/HYPOTHESIS: Inverse associations between physical activity (PA) and type 2 
+      diabetes mellitus are well known. However, the shape of the dose-response 
+      relationship is still uncertain. This review synthesises results from 
+      longitudinal studies in general populations and uses non-linear models of the 
+      association between PA and incident type 2 diabetes. METHODS: A systematic 
+      literature search identified 28 prospective studies on leisure-time PA (LTPA) or 
+      total PA and risk of type 2 diabetes. PA exposures were converted into metabolic 
+      equivalent of task (MET) h/week and marginal MET (MMET) h/week, a measure only 
+      considering energy expended above resting metabolic rate. Restricted cubic 
+      splines were used to model the exposure-disease relationship. RESULTS: Our 
+      results suggest an overall non-linear relationship; using the cubic spline model 
+      we found a risk reduction of 26% (95% CI 20%, 31%) for type 2 diabetes among 
+      those who achieved 11.25 MET h/week (equivalent to 150 min/week of moderate 
+      activity) relative to inactive individuals. Achieving twice this amount of PA was 
+      associated with a risk reduction of 36% (95% CI 27%, 46%), with further 
+      reductions at higher doses (60 MET h/week, risk reduction of 53%). Results for 
+      the MMET h/week dose-response curve were similar for moderate intensity PA, but 
+      benefits were greater for higher intensity PA and smaller for lower intensity 
+      activity. CONCLUSIONS/INTERPRETATION: Higher levels of LTPA were associated with 
+      substantially lower incidence of type 2 diabetes in the general population. The 
+      relationship between LTPA and type 2 diabetes was curvilinear; the greatest 
+      relative benefits are achieved at low levels of activity, but additional benefits 
+      can be realised at exposures considerably higher than those prescribed by public 
+      health recommendations.
+FAU - Smith, Andrea D
+AU  - Smith AD
+AD  - Health Behaviour Research Centre, Department of Epidemiology and Public Health, 
+      University College London, 1-19 Torrington Place, London, WC1E 6BT, UK. 
+      andrea.smith.14@ucl.ac.uk.
+AD  - Institute of Public Health and Primary Care, University of Cambridge, Cambridge, 
+      UK. andrea.smith.14@ucl.ac.uk.
+FAU - Crippa, Alessio
+AU  - Crippa A
+AD  - Institute of Environmental Medicine, Karolinska Institutet, Solna, Sweden.
+FAU - Woodcock, James
+AU  - Woodcock J
+AD  - UKCRC Centre for Diet and Activity Research (CEDAR), University of Cambridge, 
+      Institute of Metabolic Science, Cambridge, UK.
+FAU - Brage, Søren
+AU  - Brage S
+AD  - MRC Epidemiology Unit, University of Cambridge, Institute of Metabolic Science, 
+      Cambridge, UK.
+LA  - eng
+GR  - MC_UU_12015/3/MRC_/Medical Research Council/United Kingdom
+GR  - MR/K023187/1/MRC_/Medical Research Council/United Kingdom
+PT  - Journal Article
+PT  - Meta-Analysis
+PT  - Systematic Review
+DEP - 20161017
+PL  - Germany
+TA  - Diabetologia
+JT  - Diabetologia
+JID - 0006777
+SB  - IM
+MH  - Animals
+MH  - Diabetes Mellitus, Type 2/*epidemiology
+MH  - Exercise/*physiology
+MH  - Humans
+MH  - Leisure Activities
+MH  - Motor Activity/physiology
+MH  - Prospective Studies
+MH  - Risk Factors
+PMC - PMC6207340
+MID - EMS80256
+OTO - NOTNLM
+OT  - Cohort studies
+OT  - Dose–response
+OT  - Meta-analysis
+OT  - Physical activity
+OT  - Systematic review
+OT  - Type 2 diabetes
+COIS- ACCESS TO RESEARCH MATERIALS: Information about how the data can be accessed is 
+      available from the corresponding author. DUALITY OF INTEREST: The authors declare 
+      that there is no duality of interest associated with this manuscript CONTRIBUTION 
+      STATEMENT: JW and SB conceived this study. ADS and AC contributed to the design 
+      of the study. ADS conducted data collection. ADS and AC conducted the analysis. 
+      JW, SB, AC and ADS interpreted the results. ADS wrote the initial draft of the 
+      manuscript, with revisions by all authors. The final manuscript was approved by 
+      all authors. ADS, JWS and SB are the guarantors of this work.
+EDAT- 2016/10/18 06:00
+MHDA- 2017/08/29 06:00
+PMCR- 2016/10/17
+CRDT- 2016/10/18 06:00
+PHST- 2016/05/23 00:00 [received]
+PHST- 2016/07/28 00:00 [accepted]
+PHST- 2016/10/18 06:00 [pubmed]
+PHST- 2017/08/29 06:00 [medline]
+PHST- 2016/10/18 06:00 [entrez]
+PHST- 2016/10/17 00:00 [pmc-release]
+AID - 10.1007/s00125-016-4079-0 [pii]
+AID - 4079 [pii]
+AID - 10.1007/s00125-016-4079-0 [doi]
+PST - ppublish
+SO  - Diabetologia. 2016 Dec;59(12):2527-2545. doi: 10.1007/s00125-016-4079-0. Epub 
+      2016 Oct 17.
