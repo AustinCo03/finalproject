@@ -35,9 +35,7 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/instructions.html">Instructions for BST260 projects, 2026</a></li>
-    <li><a class="dropdown-item" href="../articles/proposal.html">BST 260 Final Project Proposal</a></li>
-    <li><a class="dropdown-item" href="../articles/stubs.html">Stubs for BST260 projects, 2026</a></li>
+<li><a class="dropdown-item" href="../articles/proposal.html">BST 260 Final Project Proposal</a></li>
   </ul>
 </li>
       </ul>
@@ -81,8 +79,19 @@
 <p>Etiology status: Some outbreaks involve multiple agents or unknown etiologies.</p>
 </section><section class="level2"><h3 id="dataset-2---nhanes-data">Dataset 2 - NHANES data<a class="anchor" aria-label="anchor" href="#dataset-2---nhanes-data"></a>
 </h3>
+<p>Previous research using NHANES III has identified an association between lower concentrations of free and bioavailable testosterone and higher odds of diabetes among adult men <span class="citation" data-cites="Selvin2007">(<a href="#ref-Selvin2007" role="doc-biblioref">Selvin et al. 2007</a>)</span>. Additionally, higher levels of physical activity have been associated with lower incidence of type 2 diabetes <span class="citation" data-cites="Smith2016">(<a href="#ref-Smith2016" role="doc-biblioref">Smith et al. 2016</a>)</span>. These findings are what provide my motivation for investigating how testosterone concentrations and physical activity are jointly associated with diabetes status.</p>
 <p>The question I would like to investigate for <code>NHANES</code> is: Among U.S. adult men, how are serum testosterone concentrations and physical activity associated with the odds of self-reported diabetes, after accounting for age, BMI, and other relevant characteristics? Similar to <code>waterborne</code>, this may evolve a bit over time, but this will be my starting point.</p>
 <p><strong>Possible limitations</strong> The cross-sectional nature of NHANES prevents establishing temporal relationships between testosterone concentrations, physical activity, and diabetes status. Second, missing testosterone measurements and other incomplete observations may reduce the effective sample size and statistical power. Additionally, diabetes status and physical activity are self-reported, potentially introducing misclassification and reporting bias. Finally, although the analysis will adjust for relevant characteristics, residual confounding may remain. The use of a resampled NHANES teaching dataset also limits the generalizability of the findings.</p>
+</section><section class="level2 unnumbered"><h3 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h3>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Selvin2007" class="csl-entry" role="listitem">
+Selvin, Elizabeth, Manning Feinleib, Lei Zhang, et al. 2007. <span>“Androgens and Diabetes in Men: Results from the Third National Health and Nutrition Examination Survey (NHANES III).”</span> <em>Diabetes Care</em> (United States) 30 (2): 234–38. <a href="https://doi.org/10.2337/dc06-1579" class="external-link">https://doi.org/10.2337/dc06-1579</a>.
+</div>
+<div id="ref-Smith2016" class="csl-entry" role="listitem">
+Smith, Andrea D., Alessio Crippa, James Woodcock, and Søren Brage. 2016. <span>“Physical Activity and Incident Type 2 Diabetes Mellitus: A Systematic Review and Dose-Response Meta-Analysis of Prospective Cohort Studies.”</span> <em>Diabetologia</em> (Germany) 59 (12): 2527–45. <a href="https://doi.org/10.1007/s00125-016-4079-0" class="external-link">https://doi.org/10.1007/s00125-016-4079-0</a>.
+</div>
+</div>
 </section></section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
