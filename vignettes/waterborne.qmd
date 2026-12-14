@@ -1,0 +1,370 @@
+---
+title: "Food Category and Etiology Confirmation in U.S. Foodborne Disease Outbreaks"
+author: "Austin Cortes"
+format:
+  html:
+    code-fold: true
+bibliography: refs.bib
+---
+
+## Abstract
+
+## Background and Motivation
+
+## Data Source and Preparation
+
+The `waterborne` dataset used in this analysis comes from the Centers for Disease Control and Prevention's (CDC) [National Outbreak Reporting System (NORS)](https://www.cdc.gov/nors/). Health departments report information from outbreak investigations to the CDC. This information includes the mode of transmission, suspected or confirmed causative agents, number of illnesses, etc., of each outbreak.
+
+Although the dataset is named `waterborne`, it contains information on outbreaks involving several different modes of transmission. For the purposes of this analysis, I am particularly interested in foodborne disease outbreaks and the relationship between food category and the probability of having a confirmed etiology.
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+data("waterborne", package = "finalproject")
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| eval: false
+
+# some investigation into the dataset and how it's structured
+class(waterborne)
+length(waterborne)
+str(waterborne, max.level = 1, list.len = 5)
+
+waterborne[[1]]
+waterborne[[10000]]
+waterborne[[50000]]
+
+unique(unlist(lapply(waterborne, names)))
+```
+
+From this, we have found a few things:
+
+- The dataset is a list of 66,713 lists, each a reported outbreak.
+- There are 23 distinct variables across all observations.
+- Even numerical values are stored as character strings.
+- Some outbreaks have multiple potential causative agents.
+
+The following code will make a tidy dataset of the variables of interest for the analysis:
+
+```{r}
+#| message: false
+#| warning: false
+
+# make the dataset that will be used for analysis
+outbreaks <- bind_rows(waterborne) |>
+  select(id = `:id`, primary_mode, ifsac_category,
+    etiology_status, etiology, year, month, state,
+    illnesses, setting) |>
+  mutate( # make the numerical variables actual numbers
+    year = as.integer(year),
+    month = as.integer(month),
+    illnesses = as.integer(illnesses)
+  )
+
+head(outbreaks)
+```
+
+## Exploratory Data Analysis
+
+### Dataset Overview
+
+```{r}
+# scope of the dataset
+outbreaks |>
+  summarise(
+    n = n(),
+    unique_ids = n_distinct(id),
+    earliest_year = min(year, na.rm = TRUE),
+    latest_year = max(year, na.rm = TRUE)
+  )
+
+# most common modes
+outbreaks |>
+  count(primary_mode, sort = TRUE)
+
+# missingness
+outbreaks |>
+  summarise(across(everything(), ~ sum(is.na(.x))))
+```
+
+From the above output, we see that there are 66,713 reported outbreaks between 1971 to 2023, each with a unique ID number. The most common mode of transmission is person-to-person (32,414 of reported outbreaks), followed by foodborne transmission (24,729 of reported outbreaks).
+
+Notably, there is a considerable amount of missing data for `ifsac_category`. However, this variable is specific to foodborne outbreaks, so it is not unexpected that a large proportion of these values are missing. For clarity, I would like to investigate the extent of missingness among foodborne outbreaks specifically.
+
+### Distribution of Food Categories
+
+```{r}
+# just foodborne outbreaks with an identified food category
+foodborne <- outbreaks |>
+  filter(primary_mode == "Food",
+         !is.na(ifsac_category))
+
+# dist of food categories
+foodborne |>
+  count(ifsac_category, sort = TRUE)
+
+# dist of etiology confirmation statuses
+foodborne |>
+  count(etiology_status, sort = TRUE)
+```
+
+Of the 24,729 reported foodborne outbreaks, 12,005 have a non-missing value for `ifsac_category`. Of these, 5,939 (49.5%) are classified as `Multiple`, making it difficult to attribute these outbreaks to a single food category. Additionally, 300 outbreaks are classified as `N/A`.
+
+### Investigation of Etiology Status
+
+Looking at `etiology_status`, we can see that some outbreaks have multiple suspected or confirmed causative agents. A definition for what constitutes a "confirmed etiology" at the outbreak level will likely be necessary.
+
+```{r}
+# just outbreaks with a single food category
+foodborne_single <- foodborne |>
+  filter(!ifsac_category %in% c("Multiple", "N/A"))
+
+# etiology status
+foodborne_single |>
+  count(etiology_status, sort = TRUE) |>
+  print(n = Inf)
+
+# missing etiology statuses (stati?)
+foodborne_single |>
+  filter(is.na(etiology_status)) |>
+  count(etiology, sort = TRUE) |>
+  print(n = 20)
+```
+
+Of the 5,766 remaining outbreaks, 975 (16.9%) have a missing etiology status. Upon further investigation, we see that all 975 of these observations also have a missing etiology. This is suggestive that a causative agent was not identified for these outbreaks, although failure of reporting is also a possibility.
+
+Additionally, some outbreaks have multiple causative agents with varying confirmation statuses. Given that I am interested in whether an outbreak has a confirmed etiology, I will consider an outbreak to have a confirmed etiology if *at least one* of its causative agents is confirmed.
+
+### Defining the Analytical Sample
+
+```{r}
+# binary outcome variable
+foodborne_final <- foodborne_single |>
+  mutate(
+    confirmed = case_when(
+      is.na(etiology_status) ~ 0,
+      str_detect(etiology_status, "Confirmed") ~ 1,
+      TRUE ~ 0
+    )
+  )
+
+# dist of outcome variable
+foodborne_final |>
+  count(confirmed) |>
+  mutate(proportion = n / sum(n))
+```
+
+
+
+
+
+### Descriptive Statistics
+
+```{r}
+# summ stats by food category
+category_summary <- foodborne_final |>
+  group_by(ifsac_category) |>
+  summarise(
+    outbreaks = n(),
+    confirmed_n = sum(confirmed),
+    proportion = mean(confirmed),
+    missing = sum(is.na(etiology_status)),
+    .groups = "drop"
+  ) |>
+  arrange(desc(proportion))
+
+category_summary |>
+  print(n = Inf)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 8
+#| fig-cap: "Proportion of reported foodborne outbreaks with a documented confirmed etiology by IFSAC food category."
+
+category_summary |>
+  ggplot(aes(x = proportion,
+             y = reorder(ifsac_category, proportion))) +
+  geom_col(fill = "steelblue") +
+  geom_vline(
+    xintercept = mean(foodborne_final$confirmed),
+    linetype = "dashed",
+    color = "red"
+  ) +
+  scale_x_continuous(
+    limits = c(0, 1)
+  ) +
+  labs(
+    title = "Etiology Confirmation by Food Category",
+    subtitle = "Dashed line is overall confirmation proportion (62.6%)",
+    x = "Proportion with confirmed etiology",
+    y = "IFSAC food category"
+  ) +
+  theme_minimal()
+```
+
+From the figure above, we see that there is considerable variability in the proportion of outbreaks with a confirmed etiology across food categories. Sprouts and game have the highest observed proportions of confirmed etiologies (93.0% and 92.1%, respectively), whereas grains-beans and crustaceans have the lowest (25.7% and 36.8%, respectively).
+
+However, there is also considerable variation in the *number* of reported outbreaks across food categories. For instance, there are 1,067 reported outbreaks associated with fish, compared to only 57 associated with sprouts. As a result, some of these estimates are subject to considerably more uncertainty than others.
+
+------------------
+
+Given the considerable variation in sample sizes across food categories, I calculated 95% binomial confidence intervals for the proportion of outbreaks with a confirmed etiology within each food category using the `binom.test()` function.
+
+```{r}
+# calc 95% (binomial) ci's for each food category
+category_ci <- category_summary |>
+  rowwise() |>
+  mutate(
+    ci = list(binom.test(confirmed_n, outbreaks)$conf.int),
+    lower = ci[1],
+    upper = ci[2],
+    label = paste0(ifsac_category, " (n = ", outbreaks, ")")
+  ) |>
+  ungroup()
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 8
+#| fig-cap: "Proportion of outbreaks with a documented confirmed etiology by IFSAC food category, with 95% Wilson confidence intervals."
+
+overall <- mean(foodborne_final$confirmed)
+
+category_ci |>
+  ggplot(aes(x = proportion,
+             y = reorder(label, proportion))) +
+  geom_vline(
+    xintercept = overall,
+    linetype = "dashed",
+    color = "red"
+  ) +
+  geom_errorbar(
+    aes(xmin = lower, xmax = upper),
+    orientation = "y",
+    width = 0.2,
+    color = "steelblue"
+  ) +
+  geom_point(size = 2.5, color = "steelblue4") +
+  scale_x_continuous(
+    labels = scales::label_percent(),
+    limits = c(0, 1)
+  ) +
+  labs(
+    title = "Etiology Confirmation by Food Category",
+    subtitle = paste("Dashed line shows the overall proportion of",
+                     scales::percent(overall, accuracy = 0.1)),
+    x = "Percentage of outbreaks with a documented confirmed etiology",
+    y = NULL
+  ) +
+  theme_minimal()
+```
+
+### Missing Etiology Status by Food Category
+
+```{r}
+# prop of missing etiology stati by food category
+missing_summary <- category_summary |>
+  mutate(
+    prop_missing = missing / outbreaks
+  ) |>
+  select(ifsac_category, outbreaks, missing,
+         prop_missing, proportion) |>
+  arrange(desc(prop_missing))
+
+missing_summary |>
+  print(n = Inf)
+```
+
+From the above output, we see there is considerable variability in the proportion of missing etiology statuses across food categories, ranging from 0% for game to 45.3% for crustaceans. Additionally, some of the food categories with the lowest observed proportions of confirmed etiologies have relatively large proportions of missing etiology statuses.
+
+Given my definition of outbreaks with missing etiology statuses as having no documented confirmed etiology, differences in missingness across food categories may influence the results of analysis. This heightens the importance of sensitivity analysis following primary investigation to see the extent to which findings depend on this definition.
+
+
+### Distribution of Potential Covariates
+
+```{r}
+# dist of continuous covars
+foodborne_final |>
+  select(year, illnesses) |>
+  summary()
+```
+
+```{r}
+# dist of outbreak sizes by food category
+foodborne_final |>
+  group_by(ifsac_category) |>
+  summarise(
+    mean_size = mean(illnesses),
+    median_size = median(illnesses),
+    sd_size = sd(illnesses),
+    max_size = max(illnesses),
+    median_year = median(year),
+    .groups = "drop"
+  ) |>
+  arrange(desc(median_size)) |>
+  print(n = Inf)
+```
+
+```{r}
+# dist of outbreaks across states
+foodborne_final |>
+  count(state, sort = TRUE) |>
+  print(n = Inf)
+```
+
+The distribution of outbreak sizes is considerably right-skewed, with a mean of 20.7 illnesses and a median of only 6 illnesses per outbreak. Additionally, the median outbreak size varies across food categories. Given that larger outbreaks may receive more extensive investigations, it may be important to account for outbreak size in analysis.
+
+The reported foodborne outbreaks included in this analysis span from 1998 to 2023. Over such a span of time, changes in investigation and reporting practices are not unreasonable. As a result, accounting for calendar year seems to be a reasonable course of action.
+
+Although I initially considered adjusting for state, there is considerable variation in the number of reported outbreaks across states. Additionally, 490 outbreaks are classified as "multistate", complicating the interpretation of this variable. Thus, I have elected to initially exclude state from my regression models.
+
+```{r}
+# confirmation and missingness over time
+year_summary <- foodborne_final |>
+  group_by(year) |>
+  summarise(
+    confirmed = mean(confirmed),
+    missing = mean(is.na(etiology_status)),
+    .groups = "drop"
+  ) |>
+  pivot_longer(
+    cols = c(confirmed, missing),
+    names_to = "status",
+    values_to = "proportion"
+  )
+
+year_summary |>
+  ggplot(aes(x = year, y = proportion, color = status)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_y_continuous(
+    labels = scales::label_percent(),
+    limits = c(0, 1)
+  ) +
+  scale_color_manual(
+    values = c("confirmed" = "steelblue",
+               "missing" = "red"),
+    labels = c("Confirmed", "Missing")
+  ) +
+  labs(
+    title = "Etiology Confirmation and Missingness Over Time",
+    x = "Year",
+    y = "Proportion of Outbreaks",
+    color = "Etiology Status"
+  ) +
+  theme_minimal()
+```
+
+
+## Statistical Analysis
+
+## Results
+
+## Discussion and Limitations
+
+## References
