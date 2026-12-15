@@ -9,13 +9,21 @@ bibliography: refs.bib
 
 ## Abstract
 
+When a foodborne outbreak is reported, how often can investigators confirm what caused it? I investigated whether the probability of documenting a confirmed cause differed across food categories using U.S. outbreak reports from 1998 to 2023. Of the 5,766 outbreaks with a single food category, 3,610 (62.6%) had at least one confirmed cause. Food category remained associated with documented confirmation after accounting for calendar year, outbreak size, and geographic region ($p < 0.001$).
+
+Sprouts illustrate how the comparison changed after adjustment. Investigators documented a confirmed cause in 93.0% of outbreaks involving sprouts and 78.3% of those involving fish. After adjustment, the estimated odds ratio for sprouts relative to fish was 0.92 (95% CI 0.30–2.88). The uncertainty in this estimate and the differences in missing information across categories made individual comparisons more difficult to interpret.
+
 ## Background and Motivation
+
+Among U.S. foodborne outbreaks reported from 2009 to 2015 for which a single food category could be identified, fish was the most commonly implicated category [@DeweyMattia2018]. This led me to wonder whether the food category implicated in an outbreak is also associated with how often investigators are able to confirm its cause.
+
+Previous research has also shown that states differ in the *types* of outbreaks they report. For instance, states with lower reporting rates were less likely to identify the food involved in an outbreak [@White2022]. Given that my analysis is restricted to outbreaks with a single identified food category, these differences may influence which outbreaks are included in my sample.
 
 ## Data Source and Preparation
 
-The `waterborne` dataset used in this analysis comes from the Centers for Disease Control and Prevention's (CDC) [National Outbreak Reporting System (NORS)](https://www.cdc.gov/nors/). Health departments report information from outbreak investigations to the CDC. This information includes the mode of transmission, suspected or confirmed causative agents, number of illnesses, etc., of each outbreak.
+I used the `waterborne` dataset included in the `finalproject` package. It contains a snapshot of the [CDC National Outbreak Reporting System (NORS) data](https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data). Local, state, and territorial health departments report information from outbreak investigations to the CDC, including the mode of transmission, suspected or confirmed causes, and number of illnesses [@DeweyMattia2018]. Each observation represents one reported outbreak, regardless of how many people became ill.
 
-Although the dataset is named `waterborne`, it contains information on outbreaks involving several different modes of transmission. For the purposes of this analysis, I am particularly interested in foodborne disease outbreaks and the relationship between food category and the probability of having a confirmed etiology.
+Although the dataset is named `waterborne`, it contains information on outbreaks involving several different modes of transmission. I used the food categories defined by the Interagency Food Safety Analytics Collaboration (IFSAC). Among reported foodborne outbreaks assigned to a single category, does the probability of documenting a confirmed etiology (cause) vary by food category?
 
 ```{r}
 #| message: false
@@ -27,7 +35,7 @@ data("waterborne", package = "finalproject")
 ```{r}
 #| message: false
 #| warning: false
-#| eval: false
+#| include: false
 
 # some investigation into the dataset and how it's structured
 class(waterborne)
@@ -41,14 +49,14 @@ waterborne[[50000]]
 unique(unlist(lapply(waterborne, names)))
 ```
 
-From this, we have found a few things:
+I found the following when examining the structure of the dataset.
 
 - The dataset is a list of 66,713 lists, each a reported outbreak.
 - There are 23 distinct variables across all observations.
 - Even numerical values are stored as character strings.
 - Some outbreaks have multiple potential causative agents.
 
-The following code will make a tidy dataset of the variables of interest for the analysis:
+I combined the reports into a single dataset and converted year, month, and number of illnesses to integers.
 
 ```{r}
 #| message: false
@@ -91,14 +99,14 @@ outbreaks |>
   summarise(across(everything(), ~ sum(is.na(.x))))
 ```
 
-From the above output, we see that there are 66,713 reported outbreaks between 1971 to 2023, each with a unique ID number. The most common mode of transmission is person-to-person (32,414 of reported outbreaks), followed by foodborne transmission (24,729 of reported outbreaks).
+From the above output, we see that there are 66,713 reported outbreaks from 1971 to 2023, each with a unique ID number. The most common mode of transmission is person-to-person (32,414 outbreaks), followed by foodborne transmission (24,729 outbreaks).
 
 Notably, there is a considerable amount of missing data for `ifsac_category`. However, this variable is specific to foodborne outbreaks, so it is not unexpected that a large proportion of these values are missing. For clarity, I would like to investigate the extent of missingness among foodborne outbreaks specifically.
 
 ### Distribution of Food Categories
 
 ```{r}
-# just foodborne outbreaks with an identified food category
+# foodborne outbreaks with a recorded IFSAC value
 foodborne <- outbreaks |>
   filter(primary_mode == "Food",
          !is.na(ifsac_category))
@@ -116,7 +124,7 @@ Of the 24,729 reported foodborne outbreaks, 12,005 have a non-missing value for 
 
 ### Investigation of Etiology Status
 
-Looking at `etiology_status`, we can see that some outbreaks have multiple suspected or confirmed causative agents. A definition for what constitutes a "confirmed etiology" at the outbreak level will likely be necessary.
+Looking at `etiology_status`, we can see that some outbreaks have multiple suspected or confirmed causative agents. I therefore needed to define confirmation at the outbreak level.
 
 ```{r}
 # just outbreaks with a single food category
@@ -128,18 +136,18 @@ foodborne_single |>
   count(etiology_status, sort = TRUE) |>
   print(n = Inf)
 
-# missing etiology statuses (stati?)
+# check whether reports with missing status list a cause
 foodborne_single |>
   filter(is.na(etiology_status)) |>
   count(etiology, sort = TRUE) |>
   print(n = 20)
 ```
 
-Of the 5,766 remaining outbreaks, 975 (16.9%) have a missing etiology status. Upon further investigation, we see that all 975 of these observations also have a missing etiology. This is suggestive that a causative agent was not identified for these outbreaks, although failure of reporting is also a possibility.
-
-Additionally, some outbreaks have multiple causative agents with varying confirmation statuses. Given that I am interested in whether an outbreak has a confirmed etiology, I will consider an outbreak to have a confirmed etiology if *at least one* of its causative agents is confirmed.
+Excluding `Multiple` and `N/A` left 5,766 outbreaks across 24 categories, or 23.3% of the 24,729 reported foodborne outbreaks. All 975 outbreaks (16.9%) with a missing etiology status also had a missing etiology. From these data alone, I could not determine whether investigators were unable to identify a cause or whether that information was omitted from the report.
 
 ### Defining the Analytical Sample
+
+I coded `confirmed` as 1 if *at least one* of the listed causes was confirmed. For instance, an outbreak with one suspected and one confirmed cause counted as a single confirmed outbreak. I coded reports with only suspected causes or a missing status as 0. Thus, the outcome measures whether the report documents a confirmed cause. I revisited the decision to include missing statuses in the sensitivity analysis.
 
 ```{r}
 # binary outcome variable
@@ -158,14 +166,12 @@ foodborne_final |>
   mutate(proportion = n / sum(n))
 ```
 
-
-
-
-
 ### Descriptive Statistics
 
+Of the 5,766 outbreaks, 3,610 (62.6%) had at least one confirmed cause. Of the remaining 2,156 outbreaks, 1,181 listed only suspected causes and 975 had no recorded status.
+
 ```{r}
-# summ stats by food category
+# summary statistics by food category
 category_summary <- foodborne_final |>
   group_by(ifsac_category) |>
   summarise(
@@ -181,42 +187,10 @@ category_summary |>
   print(n = Inf)
 ```
 
-```{r}
-#| fig-width: 9
-#| fig-height: 8
-#| fig-cap: "Proportion of reported foodborne outbreaks with a documented confirmed etiology by IFSAC food category."
-
-category_summary |>
-  ggplot(aes(x = proportion,
-             y = reorder(ifsac_category, proportion))) +
-  geom_col(fill = "steelblue") +
-  geom_vline(
-    xintercept = mean(foodborne_final$confirmed),
-    linetype = "dashed",
-    color = "red"
-  ) +
-  scale_x_continuous(
-    limits = c(0, 1)
-  ) +
-  labs(
-    title = "Etiology Confirmation by Food Category",
-    subtitle = "Dashed line is overall confirmation proportion (62.6%)",
-    x = "Proportion with confirmed etiology",
-    y = "IFSAC food category"
-  ) +
-  theme_minimal()
-```
-
-From the figure above, we see that there is considerable variability in the proportion of outbreaks with a confirmed etiology across food categories. Sprouts and game have the highest observed proportions of confirmed etiologies (93.0% and 92.1%, respectively), whereas grains-beans and crustaceans have the lowest (25.7% and 36.8%, respectively).
-
-However, there is also considerable variation in the *number* of reported outbreaks across food categories. For instance, there are 1,067 reported outbreaks associated with fish, compared to only 57 associated with sprouts. As a result, some of these estimates are subject to considerably more uncertainty than others.
-
-------------------
-
-Given the considerable variation in sample sizes across food categories, I calculated 95% binomial confidence intervals for the proportion of outbreaks with a confirmed etiology within each food category using the `binom.test()` function.
+Given the considerable variation in sample sizes across food categories, I calculated exact 95% binomial confidence intervals for the proportion of outbreaks with a confirmed etiology within each food category using the `binom.test()` function.
 
 ```{r}
-# calc 95% (binomial) ci's for each food category
+# exact 95% binomial confidence intervals for each category
 category_ci <- category_summary |>
   rowwise() |>
   mutate(
@@ -231,7 +205,8 @@ category_ci <- category_summary |>
 ```{r}
 #| fig-width: 9
 #| fig-height: 8
-#| fig-cap: "Proportion of outbreaks with a documented confirmed etiology by IFSAC food category, with 95% Wilson confidence intervals."
+#| fig-alt: "Documented confirmation ranged from 25.7% for grains-beans to 93.0% for sprouts. Categories with fewer outbreaks generally had wider intervals."
+#| fig-cap: "Proportion of outbreaks with a documented confirmed etiology by IFSAC food category, with 95% binomial confidence intervals."
 
 overall <- mean(foodborne_final$confirmed)
 
@@ -264,10 +239,14 @@ category_ci |>
   theme_minimal()
 ```
 
+From the figure above, we see that there is considerable variability in the proportion of outbreaks with a confirmed etiology across food categories. Sprouts and game have the highest observed proportions of confirmed etiologies (93.0% and 92.1%, respectively), whereas grains-beans and crustaceans have the lowest (25.7% and 36.8%, respectively).
+
+However, there is also considerable variation in the *number* of reported outbreaks across food categories. For instance, there are 1,067 reported outbreaks associated with fish, compared to only 57 associated with sprouts. As a result, some of these estimates are subject to considerably more uncertainty than others.
+
 ### Missing Etiology Status by Food Category
 
 ```{r}
-# prop of missing etiology stati by food category
+# proportion with missing etiology status by food category
 missing_summary <- category_summary |>
   mutate(
     prop_missing = missing / outbreaks
@@ -282,13 +261,12 @@ missing_summary |>
 
 From the above output, we see there is considerable variability in the proportion of missing etiology statuses across food categories, ranging from 0% for game to 45.3% for crustaceans. Additionally, some of the food categories with the lowest observed proportions of confirmed etiologies have relatively large proportions of missing etiology statuses.
 
-Given my definition of outbreaks with missing etiology statuses as having no documented confirmed etiology, differences in missingness across food categories may influence the results of analysis. This heightens the importance of sensitivity analysis following primary investigation to see the extent to which findings depend on this definition.
-
+Since I coded missing statuses as 0, categories with more missing information have fewer opportunities to record a confirmation. For example, only 64 of the 117 crustacean outbreaks had a recorded status. The same 43 confirmed outbreaks represent 36.8% of all 117 reports but 67.2% of those 64 reports. This difference motivated my first sensitivity analysis.
 
 ### Distribution of Potential Covariates
 
 ```{r}
-# dist of continuous covars
+# distribution of year and outbreak size
 foodborne_final |>
   select(year, illnesses) |>
   summary()
@@ -321,9 +299,12 @@ The distribution of outbreak sizes is considerably right-skewed, with a mean of 
 
 The reported foodborne outbreaks included in this analysis span from 1998 to 2023. Over such a span of time, changes in investigation and reporting practices are not unreasonable. As a result, accounting for calendar year seems to be a reasonable course of action.
 
-Although I initially considered adjusting for state, there is considerable variation in the number of reported outbreaks across states. Additionally, 490 outbreaks are classified as "multistate", complicating the interpretation of this variable. Thus, I have elected to initially exclude state from my regression models.
-
 ```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Each percentage uses all outbreaks in the analytical sample for that year as its denominator. The remaining outbreaks had only suspected causes."
+#| fig-alt: "Documented confirmation rose from 42.4% to 80.4% between 1998 and 2023. Missing status declined from 41.0% to 4.3%."
+
 # confirmation and missingness over time
 year_summary <- foodborne_final |>
   group_by(year) |>
@@ -357,14 +338,381 @@ year_summary |>
     y = "Proportion of Outbreaks",
     color = "Etiology Status"
   ) +
-  theme_minimal()
+  theme_minimal() +
+  theme(legend.position = "bottom")
 ```
 
+From the figure above, we see the proportion of outbreaks with a documented confirmed etiology increased from 42.4% in 1998 to 80.4% in 2023. Over this same period, the proportion of outbreaks with a *missing* etiology status decreased from 41.0% to 4.3%. Given that outbreaks with a missing status have been classified as having no documented confirmation, it is possible that some of the increase we see may reflect changes in reporting practices.
+
+### Geographic Region
+
+Given the considerable variation in the number of reported outbreaks across states, I grouped the states into the four [U.S. Census Bureau regions](https://www.census.gov/programs-surveys/geography/about/glossary.html). I included the District of Columbia in the South and retained Puerto Rico, Guam, and multistate outbreaks as separate categories.
+
+```{r}
+# regions and outbreaks outside the regions
+foodborne_final <- foodborne_final |>
+  mutate(
+    region = case_when(
+      state == "District of Columbia" ~ "South",
+      state %in% c("Puerto Rico", "Guam", "Multistate") ~ state,
+      TRUE ~ as.character(state.region[match(state, state.name)])
+    ),
+    region = if_else(region == "North Central", "Midwest", region)
+  )
+
+stopifnot(!anyNA(foodborne_final$region))
+
+foodborne_final |>
+  group_by(region) |>
+  summarise(
+    outbreaks = n(),
+    prop_confirmed = mean(confirmed),
+    prop_missing = mean(is.na(etiology_status)),
+    .groups = "drop"
+  )
+```
+
+Among the four Census regions, the proportion of outbreaks with a documented confirmed etiology ranged from 46.2% in the South to 74.1% in the Northeast. Additionally, 99.0% of the 490 multistate outbreaks had a documented confirmed etiology.
 
 ## Statistical Analysis
 
+Given the binary outcome, I used logistic regression to investigate the association between food category and the odds of documented confirmation. I chose fish as the reference category, as it had the largest number of outbreaks (1,067). I first fit an unadjusted model and then added calendar year, outbreak size, and geographic region in succession.
+
+I treated calendar year as a categorical variable to allow the odds of confirmation to vary freely from year to year. I used the base 2 logarithm of outbreak size so that a one-unit increase corresponds to a doubling of the number of illnesses. In the fully adjusted model, each food category is compared with fish for outbreaks in the same year and geographic group with the same number of illnesses.
+
+### Logistic Regression Models
+
+```{r}
+# set the reference categories
+model_data <- foodborne_final |>
+  mutate(
+    ifsac_category = relevel(factor(ifsac_category), ref = "Fish"),
+    region = relevel(factor(region), ref = "Midwest"),
+    year = factor(year)
+  )
+
+# intercept-only model
+m0 <- glm(confirmed ~ 1,
+          family = binomial, data = model_data)
+
+# unadjusted model
+m1 <- glm(confirmed ~ ifsac_category,
+          family = binomial, data = model_data)
+
+# adjusting for calendar year
+m2 <- glm(confirmed ~ ifsac_category + year,
+          family = binomial, data = model_data)
+
+# additionally adjusting for outbreak size
+m3 <- glm(confirmed ~ ifsac_category + year +
+            log2(illnesses),
+          family = binomial, data = model_data)
+
+# additionally adjusting for geographic region
+m4 <- glm(confirmed ~ ifsac_category + year +
+            log2(illnesses) + region,
+          family = binomial, data = model_data)
+```
+
+```{r}
+# likelihood ratio tests
+anova(m0, m1, m2, m3, m4, test = "LRT")
+```
+
+Each addition to the model reduced residual deviance ($p < 0.001$ for each likelihood ratio test). The first comparison tests the association with food category alone. To address my primary question, I also compared two models that both include year, outbreak size, and geographic region. Only the full model includes food category.
+
+```{r}
+# model excluding food category
+m_reduced <- glm(confirmed ~ year + log2(illnesses) + region,
+                 family = binomial, data = model_data)
+
+# test for overall association with food category
+anova(m_reduced, m4, test = "LRT")
+```
+
 ## Results
+
+The likelihood ratio test provided strong evidence that the odds of documented confirmation differed across food categories after adjustment ($G^2 = 719.34$, 23 degrees of freedom, $p < 0.001$). This test considers all 23 food category coefficients together. I then examined the individual comparisons with fish.
+
+### Unadjusted and Adjusted Odds Ratios
+
+An odds ratio (OR) below 1 indicates lower odds of documented confirmation than for fish. I exponentiated the estimated logistic regression coefficients and their 95% Wald confidence limits to obtain ORs and their confidence intervals (CIs).
+
+```{r}
+# unadjusted ORs and 95% CIs
+or_unadj <- exp(cbind(
+  OR = coef(m1),
+  confint.default(m1)
+))
+
+# adjusted ORs and 95% CIs
+or_adj <- exp(cbind(
+  OR = coef(m4),
+  confint.default(m4)
+))
+
+# just food category coefficients
+or_unadj <- or_unadj[grep("ifsac_category", rownames(or_unadj)), ]
+or_adj <- or_adj[grep("ifsac_category", rownames(or_adj)), ]
+
+round(or_unadj, 3)
+round(or_adj, 3)
+```
+
+```{r}
+# unadjusted estimates
+unadj_df <- tibble(
+  category = sub("ifsac_category", "", rownames(or_unadj)),
+  OR = or_unadj[, 1],
+  lower = or_unadj[, 2],
+  upper = or_unadj[, 3],
+  model = "Unadjusted"
+)
+
+# adjusted estimates
+adj_df <- tibble(
+  category = sub("ifsac_category", "", rownames(or_adj)),
+  OR = or_adj[, 1],
+  lower = or_adj[, 2],
+  upper = or_adj[, 3],
+  model = "Adjusted"
+)
+
+# combine
+forest_data <- bind_rows(unadj_df, adj_df)
+
+# order food categories by adjusted OR
+forest_data <- forest_data |>
+  mutate(
+    category = factor(
+      category,
+      levels = adj_df$category[order(adj_df$OR)]
+    )
+  )
+```
+
+```{r}
+#| fig-width: 10
+#| fig-height: 9
+#| fig-alt: "Forest plot of 23 comparisons with fish. Grains-beans had the lowest adjusted odds ratio. The estimate for sprouts moved close to one after adjustment."
+#| fig-cap: "Unadjusted and adjusted ORs with 95% Wald CIs for documented etiology confirmation (fish as the reference category)."
+
+pd <- position_dodge(width = 0.5)
+
+forest_data |>
+  ggplot(aes(x = OR, y = category, color = model)) +
+  geom_vline(
+    xintercept = 1,
+    linetype = "dashed",
+    color = "black"
+  ) +
+  geom_errorbar(
+    aes(xmin = lower, xmax = upper),
+    orientation = "y",
+    position = pd,
+    width = 0.2
+  ) +
+  geom_point(
+    position = pd,
+    size = 2
+  ) +
+  scale_x_log10(
+    breaks = c(0.025, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10)
+  ) +
+  scale_color_manual(
+    values = c("Unadjusted" = "grey",
+               "Adjusted" = "steelblue")
+  ) +
+  labs(
+    title = "Odds Ratios for Documented Etiology Confirmation",
+    subtitle = "Reference category: Fish",
+    x = "Odds Ratio (log scale)",
+    y = NULL,
+    color = NULL
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "bottom",
+    panel.grid.minor = element_blank()
+  )
+```
+
+From the figure above, we see that adjustment for calendar year, outbreak size, and geographic region resulted in a decrease in the estimated OR for each of the 23 food categories relative to fish. Of these 23 categories, 17 had adjusted 95% confidence intervals that fell entirely below 1.
+
+In particular, outbreaks associated with grains-beans had the lowest estimated adjusted odds of having a documented confirmed etiology. After accounting for calendar year, outbreak size, and geographic region, outbreaks associated with grains-beans had approximately 95.9% lower odds of having a documented confirmed etiology compared to outbreaks associated with fish (OR 0.041, 95% CI 0.028–0.060).
+
+### Changes Following Adjustment
+
+Sprouts had the highest observed proportion of outbreaks with a confirmed cause (53 of 57). The unadjusted OR relative to fish was 3.681 (95% CI 1.320–10.264), whereas the adjusted OR was 0.923 (95% CI 0.295–2.881). Similarly, the estimated OR for nuts-seeds decreased from 1.556 to 0.113. I compared the estimates across successive models to see when these changes occurred.
+
+```{r}
+# ORs across successive models
+or_comparison <- tibble(
+  category = rownames(or_unadj),
+  unadjusted = or_unadj[, 1],
+  year = exp(coef(m2)[rownames(or_unadj)]),
+  year_size = exp(coef(m3)[rownames(or_unadj)]),
+  fully_adjusted = or_adj[, 1]
+) |>
+  mutate(
+    category = sub("ifsac_category", "", category),
+    across(where(is.numeric), ~ round(.x, 3))
+  )
+
+or_comparison |>
+  print(n = Inf, width = Inf)
+```
+
+Adding outbreak size decreased the estimated OR for every food category relative to fish. For sprouts, the OR fell from 3.57 to 1.60 at this step. The median outbreak involved 20 illnesses for sprouts and only 3 for fish.
+
+Adding geographic region further reduced the OR for sprouts to 0.92 and the OR for nuts-seeds from 0.50 to 0.11. Since 485 of the 490 multistate outbreaks had a documented confirmed cause, I was interested in how often these food categories were involved in multistate outbreaks.
+
+```{r}
+# dist of multistate outbreaks across food categories
+model_data |>
+  group_by(ifsac_category) |>
+  summarise(
+    outbreaks = n(),
+    multistate = sum(state == "Multistate"),
+    prop_multistate = mean(state == "Multistate"),
+    confirmed_multistate = sum(
+      state == "Multistate" & confirmed == 1
+    ),
+    .groups = "drop"
+  ) |>
+  arrange(desc(prop_multistate)) |>
+  print(n = Inf)
+```
+
+Multistate outbreaks accounted for 34 of 57 outbreaks involving sprouts (59.6%) and 25 of 33 involving nuts-seeds (75.8%), compared with 15 of 1,067 involving fish (1.4%). All 59 multistate outbreaks involving sprouts or nuts-seeds had a documented confirmed cause.
+
+### Sensitivity Analysis
+
+I refit the adjusted model twice. First, I restricted the analysis to the 4,791 outbreaks with a recorded etiology status. This comparison asks how often a cause was confirmed among reports that listed a suspected or confirmed cause. Second, I excluded the 490 multistate outbreaks from the original sample, leaving 5,276 outbreaks. I kept reports with missing status in this second analysis.
+
+```{r}
+# exclude outbreaks with missing etiology status
+m5 <- glm(confirmed ~ ifsac_category + year +
+            log2(illnesses) + region,
+          family = binomial,
+          data = model_data,
+          subset = !is.na(etiology_status))
+
+# exclude multistate outbreaks
+m6 <- glm(confirmed ~ ifsac_category + year +
+            log2(illnesses) + region,
+          family = binomial,
+          data = model_data,
+          subset = state != "Multistate")
+```
+
+```{r}
+# compare primary and sensitivity analyses
+sensitivity_comparison <- tibble(
+  category = rownames(or_adj),
+  primary = or_adj[, 1],
+  exclude_missing = exp(coef(m5)[rownames(or_adj)]),
+  exclude_multistate = exp(coef(m6)[rownames(or_adj)])
+) |>
+  mutate(
+    category = sub("ifsac_category", "", category),
+    across(where(is.numeric), ~ round(.x, 3))
+  )
+
+sensitivity_comparison |>
+  print(n = Inf, width = Inf)
+```
+
+Excluding outbreaks with missing status moved four estimates across 1. I checked the confidence intervals for these four comparisons with fish.
+
+```{r}
+# compare the intervals for the four estimates that crossed 1
+or_known <- exp(cbind(OR = coef(m5), confint.default(m5)))
+or_known <- or_known[rownames(or_adj), ]
+
+# identify estimates on opposite sides of 1
+crossed <- (or_adj[, "OR"] < 1 & or_known[, "OR"] > 1) |
+           (or_adj[, "OR"] > 1 & or_known[, "OR"] < 1)
+round(or_adj[crossed, ], 3)
+round(or_known[crossed, ], 3)
+```
+
+For eggs, other aquatic animals, other meat, and sprouts, the 95% CIs included 1 in both analyses. For instance, the OR for sprouts increased from 0.92 to 2.47, but the interval in the restricted sample ranged from 0.32 to 18.98. With so much uncertainty, the direction of this association is difficult to determine.
+
+Excluding multistate outbreaks had relatively little impact on most estimates. For example, the OR for sprouts changed from 0.923 to 0.893, and the OR for grains-beans changed from 0.041 to 0.040. The primary model already accounted for multistate status as a separate geographic group.
+
+I repeated the overall likelihood ratio test for food category within each restricted sample.
+
+```{r}
+# reduced model for reports with a recorded status
+m5_reduced <- update(m5, . ~ . - ifsac_category)
+
+# reduced model for reports excluding multistate outbreaks
+m6_reduced <- update(m6, . ~ . - ifsac_category)
+
+# LRTs
+anova(m5_reduced, m5, test = "LRT")
+anova(m6_reduced, m6, test = "LRT")
+```
+
+Food category remained associated with documented confirmation in both restricted samples ($G^2 = 450.54$ after excluding missing statuses and $G^2 = 720.35$ after excluding multistate outbreaks, each with 23 degrees of freedom and $p < 0.001$).
+
+### Model Diagnostics
+
+I assumed that each doubling of outbreak size was associated with the same change in the log odds of confirmation. To check for curvature, I added a quadratic term for log-transformed outbreak size and compared the two models.
+
+```{r}
+m_quad <- update(m4, . ~ . + I(log2(illnesses)^2))
+anova(m4, m_quad, test = "LRT")
+```
+
+The quadratic term did little to improve model fit ($p = 0.999$), so I retained the simpler model. This check addresses quadratic curvature only.
+
+I also used Cook's distance to identify the observation with the greatest estimated influence on the fitted model. I then refit the model without that observation to see how much the food category estimates changed.
+
+```{r}
+cook <- cooks.distance(m4)
+i <- which.max(cook)
+max(cook)
+model_data[i, c("ifsac_category", "year", "illnesses", "confirmed")]
+
+# leave out this report for diagnostic only
+m_check <- update(m4, data = model_data[-i, ])
+or_check <- exp(coef(m_check)[rownames(or_adj)])
+
+tibble(
+  category = adj_df$category,
+  primary = adj_df$OR,
+  without_one = or_check,
+  difference = abs(primary - without_one)
+) |>
+  arrange(desc(difference)) |>
+  head(3)
+```
+
+The largest Cook's distance was 0.010. The report involved one of only 14 outbreaks in the Other Aquatic Animals category. Omitting it changed that category's OR from 0.98 to 2.02, while the other 22 ORs changed by less than 0.01 each. I kept this report in the primary analysis since I had no evidence that it was recorded incorrectly.
 
 ## Discussion and Limitations
 
+Among reported outbreaks with a single identified food category, the odds of documenting a confirmed cause differed by category even after accounting for year, outbreak size, and geography. The comparison between grains-beans and fish was particularly consistent. The adjusted OR was 0.041 in the primary analysis, 0.048 when I excluded outbreaks with missing statuses, and 0.040 when I excluded multistate outbreaks.
+
+I was initially surprised that sprouts had the highest observed proportion of confirmed causes, yet the adjusted OR relative to fish was close to 1. The outbreaks involving these two foods differed considerably in size and in how often they involved multiple states. The adjusted analysis compares outbreaks with similar characteristics. Only 23 outbreaks involving sprouts occurred in a single jurisdiction. The wide interval for sprouts leaves room for both lower and higher odds of confirmation relative to fish. The changes in the ORs alone cannot establish why the estimates differed.
+
+### Who is represented in this analysis?
+
+Only 5,766 of the 24,729 foodborne outbreaks in the dataset had a single identified food category. An investigation that identifies the food involved may also be more likely to identify a cause. Additionally, reporting practices vary across states [@White2022]. Grouping states into regions cannot account for all of these differences. Consequently, my findings apply most directly to reported outbreaks with a single identified food category. These data cannot tell us how likely someone is to become ill after eating a particular food.
+
+### What does a missing status mean?
+
+For the 975 outbreaks with missing status, I could not distinguish a cause that investigators never confirmed from one that was confirmed but never recorded. This distinction is especially important when comparing categories with very different proportions of missing etiology statuses. Restricting the analysis to recorded statuses changes which outbreaks are included and may introduce selection bias. A useful next step would be to determine whether the original investigation records distinguish these two situations.
+
+### Precision and interpretation
+
+I treated outbreaks as independent observations and assumed a common food category association across years, outbreak sizes, and geographic groups. Reports from the same jurisdiction may share investigation practices, which could affect the precision of the estimates. Some food categories were also represented by very few outbreaks, as illustrated by the influence of one report on the estimate for Other Aquatic Animals.
+
+I made 23 comparisons with fish and did not adjust the individual confidence intervals for multiple comparisons. I therefore place more weight on the overall test of food category and treat the individual comparisons as exploratory. The results support an association with documented confirmation, but they do not establish that the food itself makes a cause easier or harder to confirm.
+
 ## References
+
+::: {#refs}
+:::
