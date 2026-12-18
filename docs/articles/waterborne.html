@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Food Category and Etiology Confirmation in U.S. Foodborne Disease Outbreaks • finalproject</title>
+<title>food category and etiology confirmation in U.S. foodborne disease outbreaks • finalproject</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="waterborne_files/libs/quarto-html/popper.min.js"></script><script src="waterborne_files/libs/quarto-html/tippy.umd.min.js"></script><link href="waterborne_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="waterborne_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Food Category and Etiology Confirmation in U.S. Foodborne Disease Outbreaks">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="food category and etiology confirmation in U.S. foodborne disease outbreaks">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -35,8 +35,9 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/proposal.html">BST 260 Final Project Proposal</a></li>
-    <li><a class="dropdown-item" href="../articles/waterborne.html">Food Category and Etiology Confirmation in U.S. Foodborne Disease Outbreaks</a></li>
+<li><a class="dropdown-item" href="../articles/nhanes.html">testosterone, physical activity, and diabetes among adult men</a></li>
+    <li><a class="dropdown-item" href="../articles/proposal.html">BST 260 Final Project Proposal</a></li>
+    <li><a class="dropdown-item" href="../articles/waterborne.html">food category and etiology confirmation in U.S. foodborne disease outbreaks</a></li>
   </ul>
 </li>
       </ul>
@@ -54,7 +55,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>Food Category and Etiology Confirmation in U.S. Foodborne Disease Outbreaks</h1>
+      <h1>food category and etiology confirmation in U.S. foodborne disease outbreaks</h1>
 
       <p class="author">Austin Cortes</p>
 
@@ -68,40 +69,34 @@
 
 
 
-    <section class="level2"><h2 id="abstract">Abstract<a class="anchor" aria-label="anchor" href="#abstract"></a>
+    <section class="level2"><h2 id="abstract">abstract<a class="anchor" aria-label="anchor" href="#abstract"></a>
 </h2>
-<p>When a foodborne outbreak is reported, how often can investigators confirm what caused it? I investigated whether the probability of documenting a confirmed cause differed across food categories using U.S. outbreak reports from 1998 to 2023. Of the 5,766 outbreaks with a single food category, 3,610 (62.6%) had at least one confirmed cause. Food category remained associated with documented confirmation after accounting for calendar year, outbreak size, and geographic region (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">p &lt; 0.001</annotation></semantics></math>).</p>
-<p>Sprouts illustrate how the comparison changed after adjustment. Investigators documented a confirmed cause in 93.0% of outbreaks involving sprouts and 78.3% of those involving fish. After adjustment, the estimated odds ratio for sprouts relative to fish was 0.92 (95% CI 0.30–2.88). The uncertainty in this estimate and the differences in missing information across categories made individual comparisons more difficult to interpret.</p>
-</section><section class="level2"><h2 id="background-and-motivation">Background and Motivation<a class="anchor" aria-label="anchor" href="#background-and-motivation"></a>
+<p>With the waterborne dataset, I investigated whether the probability of documenting a confirmed cause differed across food categories using U.S. outbreak reports from 1998 to 2023. Of the 5,766 outbreaks with a single food category, 3,610 (62.6%) had at least one confirmed cause. Food category remained associated with documented confirmation after accounting for calendar year, outbreak size, and geographic region (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">p &lt; 0.001</annotation></semantics></math>).</p>
+<p>Investigators documented a confirmed cause in 93.0% of outbreaks involving sprouts and 78.3% of those involving fish. <em>However</em>, following adjustment, the estimated odds ratio for sprouts relative to fish was 0.92 (95% CI 0.30–2.88). The uncertainty in this estimate and the differences in missing information across categories made individual comparisons more difficult to interpret.</p>
+</section><section class="level2"><h2 id="background-and-motivation">background and motivation<a class="anchor" aria-label="anchor" href="#background-and-motivation"></a>
 </h2>
-<p>Among U.S. foodborne outbreaks reported from 2009 to 2015 for which a single food category could be identified, fish was the most commonly implicated category <span class="citation" data-cites="DeweyMattia2018">(<a href="#ref-DeweyMattia2018" role="doc-biblioref">Dewey-Mattia et al. 2018</a>)</span>. This led me to wonder whether the food category implicated in an outbreak is also associated with how often investigators are able to confirm its cause.</p>
+<p>Among U.S. foodborne outbreaks reported from 2009 to 2015 for which a single food category was identified, fish was the most commonly implicated category <span class="citation" data-cites="DeweyMattia2018">(<a href="#ref-DeweyMattia2018" role="doc-biblioref">Dewey-Mattia et al. 2018</a>)</span>. This led me to wonder if the food category implicated in an outbreak is also associated with how often investigators are able to confirm its cause.</p>
 <p>Previous research has also shown that states differ in the <em>types</em> of outbreaks they report. For instance, states with lower reporting rates were less likely to identify the food involved in an outbreak <span class="citation" data-cites="White2022">(<a href="#ref-White2022" role="doc-biblioref">White et al. 2022</a>)</span>. Given that my analysis is restricted to outbreaks with a single identified food category, these differences may influence which outbreaks are included in my sample.</p>
-</section><section class="level2"><h2 id="data-source-and-preparation">Data Source and Preparation<a class="anchor" aria-label="anchor" href="#data-source-and-preparation"></a>
+</section><section class="level2"><h2 id="data-and-data-engineering">data and data “engineering”<a class="anchor" aria-label="anchor" href="#data-and-data-engineering"></a>
 </h2>
-<p>I used the <code>waterborne</code> dataset included in the <code>finalproject</code> package. It contains a snapshot of the <a href="https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data" class="external-link">CDC National Outbreak Reporting System (NORS) data</a>. Local, state, and territorial health departments report information from outbreak investigations to the CDC, including the mode of transmission, suspected or confirmed causes, and number of illnesses <span class="citation" data-cites="DeweyMattia2018">(<a href="#ref-DeweyMattia2018" role="doc-biblioref">Dewey-Mattia et al. 2018</a>)</span>. Each observation represents one reported outbreak, regardless of how many people became ill.</p>
-<p>Although the dataset is named <code>waterborne</code>, it contains information on outbreaks involving several different modes of transmission. I used the food categories defined by the Interagency Food Safety Analytics Collaboration (IFSAC). Among reported foodborne outbreaks assigned to a single category, does the probability of documenting a confirmed etiology (cause) vary by food category?</p>
+<p>The <code>waterborne</code> dataset contains a snapshot of the <a href="https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data" class="external-link">CDC National Outbreak Reporting System (NORS) data</a>. Local, state, and territorial health departments report information from outbreak investigations to the CDC, including the mode of transmission, suspected or confirmed causes, and number of illnesses <span class="citation" data-cites="DeweyMattia2018">(<a href="#ref-DeweyMattia2018" role="doc-biblioref">Dewey-Mattia et al. 2018</a>)</span>. Each observation represents one reported outbreak, regardless of how many people affected.</p>
+<p><code>waterborne</code> is a bit of a misnomer, as it contains information on outbreaks involving several different modes of transmission. I used the food categories defined by the Interagency Food Safety Analytics Collaboration (IFSAC). So, the question I’m aiming to shed light on is:</p>
+<p>“Among reported foodborne outbreaks assigned to a single category, does the probability of documenting a confirmed etiology vary by food category?”</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org" class="external-link">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"waterborne"</span>, package <span class="op">=</span> <span class="st">"finalproject"</span><span class="op">)</span></span></code></pre></div>
 </details>
 </div>
-<p>I found the following when examining the structure of the dataset.</p>
-<ul>
-<li>The dataset is a list of 66,713 lists, each a reported outbreak.</li>
-<li>There are 23 distinct variables across all observations.</li>
-<li>Even numerical values are stored as character strings.</li>
-<li>Some outbreaks have multiple potential causative agents.</li>
-</ul>
-<p>I combined the reports into a single dataset and converted year, month, and number of illnesses to integers.</p>
+<p>The following combines the reports into a single dataset and converted year, month, and number of illnesses to integers.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># make the dataset that will be used for analysis</span></span>
+<code class="sourceCode R"><span><span class="co"># make the dataset to be used for analysis</span></span>
 <span><span class="va">outbreaks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span><span class="va">waterborne</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span>id <span class="op">=</span> <span class="va">`:id`</span>, <span class="va">primary_mode</span>, <span class="va">ifsac_category</span>,</span>
 <span>    <span class="va">etiology_status</span>, <span class="va">etiology</span>, <span class="va">year</span>, <span class="va">month</span>, <span class="va">state</span>,</span>
 <span>    <span class="va">illnesses</span>, <span class="va">setting</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span> <span class="co"># make the numerical variables actual numbers</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
 <span>    year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span>,</span>
 <span>    month <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="va">month</span><span class="op">)</span>,</span>
 <span>    illnesses <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="va">illnesses</span><span class="op">)</span></span>
@@ -121,9 +116,9 @@
 # ℹ 2 more variables: illnesses &lt;int&gt;, setting &lt;chr&gt;</code></pre>
 </div>
 </div>
-</section><section class="level2"><h2 id="exploratory-data-analysis">Exploratory Data Analysis<a class="anchor" aria-label="anchor" href="#exploratory-data-analysis"></a>
+</section><section class="level2"><h2 id="exploratory-data-analysis">exploratory data analysis<a class="anchor" aria-label="anchor" href="#exploratory-data-analysis"></a>
 </h2>
-<section class="level3"><h3 id="dataset-overview">Dataset Overview<a class="anchor" aria-label="anchor" href="#dataset-overview"></a>
+<section class="level3"><h3 id="dataset-overview">dataset overview<a class="anchor" aria-label="anchor" href="#dataset-overview"></a>
 </h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
@@ -169,12 +164,12 @@
 </div>
 </div>
 <p>From the above output, we see that there are 66,713 reported outbreaks from 1971 to 2023, each with a unique ID number. The most common mode of transmission is person-to-person (32,414 outbreaks), followed by foodborne transmission (24,729 outbreaks).</p>
-<p>Notably, there is a considerable amount of missing data for <code>ifsac_category</code>. However, this variable is specific to foodborne outbreaks, so it is not unexpected that a large proportion of these values are missing. For clarity, I would like to investigate the extent of missingness among foodborne outbreaks specifically.</p>
-</section><section class="level3"><h3 id="distribution-of-food-categories">Distribution of Food Categories<a class="anchor" aria-label="anchor" href="#distribution-of-food-categories"></a>
+<p>Notably, there is a considerable amount of missing data for <code>ifsac_category</code>. However, this variable is specific to foodborne outbreaks, so it is not unexpected that a large proportion of these values are missing. For clarity, I would like to investigate the extent of missingness among <em>foodborne</em> outbreaks specifically.</p>
+</section><section class="level3"><h3 id="distribution-of-food-categories">distribution of food categories<a class="anchor" aria-label="anchor" href="#distribution-of-food-categories"></a>
 </h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># foodborne outbreaks with a recorded IFSAC value</span></span>
+<code class="sourceCode R"><span><span class="co"># foodborne outbreaks w/ a recorded IFSAC value</span></span>
 <span><span class="va">foodborne</span> <span class="op">&lt;-</span> <span class="va">outbreaks</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">primary_mode</span> <span class="op">==</span> <span class="st">"Food"</span>,</span>
 <span>         <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">ifsac_category</span><span class="op">)</span><span class="op">)</span></span>
@@ -219,13 +214,13 @@
 # ℹ 21 more rows</code></pre>
 </div>
 </div>
-<p>Of the 24,729 reported foodborne outbreaks, 12,005 have a non-missing value for <code>ifsac_category</code>. Of these, 5,939 (49.5%) are classified as <code>Multiple</code>, making it difficult to attribute these outbreaks to a single food category. Additionally, 300 outbreaks are classified as <code>N/A</code>.</p>
-</section><section class="level3"><h3 id="investigation-of-etiology-status">Investigation of Etiology Status<a class="anchor" aria-label="anchor" href="#investigation-of-etiology-status"></a>
+<p>Of the 24,729 reported foodborne outbreaks, 12,005 are not missing for <code>ifsac_category</code>. Of these, 5,939 (49.5%) are classified as <code>Multiple</code>, which makes it difficult to attribute these outbreaks to a single food category. Additionally, 300 outbreaks are classified as <code>N/A</code>.</p>
+</section><section class="level3"><h3 id="investigation-of-etiology-status">investigation of etiology status<a class="anchor" aria-label="anchor" href="#investigation-of-etiology-status"></a>
 </h3>
 <p>Looking at <code>etiology_status</code>, we can see that some outbreaks have multiple suspected or confirmed causative agents. I therefore needed to define confirmation at the outbreak level.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># just outbreaks with a single food category</span></span>
+<code class="sourceCode R"><span><span class="co"># outbreaks with a single food category</span></span>
 <span><span class="va">foodborne_single</span> <span class="op">&lt;-</span> <span class="va">foodborne</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="va">ifsac_category</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Multiple"</span>, <span class="st">"N/A"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -266,7 +261,7 @@
 27 Suspected;Suspected;Suspected;Suspected;Confirmed;Confirmed;Confirmed;…     1</code></pre>
 </div>
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># check whether reports with missing status list a cause</span></span>
+<code class="sourceCode R"><span><span class="co"># check whether reports with missing status have a cause</span></span>
 <span><span class="va">foodborne_single</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">etiology_status</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">etiology</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -278,10 +273,10 @@
 1 &lt;NA&gt;       975</code></pre>
 </div>
 </div>
-<p>Excluding <code>Multiple</code> and <code>N/A</code> left 5,766 outbreaks across 24 categories, or 23.3% of the 24,729 reported foodborne outbreaks. All 975 outbreaks (16.9%) with a missing etiology status also had a missing etiology. From these data alone, I could not determine whether investigators were unable to identify a cause or whether that information was omitted from the report.</p>
-</section><section class="level3"><h3 id="defining-the-analytical-sample">Defining the Analytical Sample<a class="anchor" aria-label="anchor" href="#defining-the-analytical-sample"></a>
+<p>Excluding <code>Multiple</code> and <code>N/A</code> left 5,766 outbreaks across 24 categories, just 23.3% of the 24,729 reported foodborne outbreaks. A bit expectedly, all 975 outbreaks with a missing etiology status also had a missing etiology.</p>
+</section><section class="level3"><h3 id="defining-the-sample">defining the sample<a class="anchor" aria-label="anchor" href="#defining-the-sample"></a>
 </h3>
-<p>I coded <code>confirmed</code> as 1 if <em>at least one</em> of the listed causes was confirmed. For instance, an outbreak with one suspected and one confirmed cause counted as a single confirmed outbreak. I coded reports with only suspected causes or a missing status as 0. Thus, the outcome measures whether the report documents a confirmed cause. I revisited the decision to include missing statuses in the sensitivity analysis.</p>
+<p>I ended up defining <code>confirmed</code> as 1 if <em>at least one</em> of the listed causes was confirmed. For instance, an outbreak with one suspected and one confirmed cause counted as a single confirmed outbreak. I defined reports with only suspected causes or a missing status as 0.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># binary outcome variable</span></span>
@@ -306,12 +301,12 @@
 2         1  3610      0.626</code></pre>
 </div>
 </div>
-</section><section class="level3"><h3 id="descriptive-statistics">Descriptive Statistics<a class="anchor" aria-label="anchor" href="#descriptive-statistics"></a>
+</section><section class="level3"><h3 id="descriptive-statistics">descriptive statistics<a class="anchor" aria-label="anchor" href="#descriptive-statistics"></a>
 </h3>
 <p>Of the 5,766 outbreaks, 3,610 (62.6%) had at least one confirmed cause. Of the remaining 2,156 outbreaks, 1,181 listed only suspected causes and 975 had no recorded status.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb20"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># summary statistics by food category</span></span>
+<code class="sourceCode R"><span><span class="co"># summ stats by food category</span></span>
 <span><span class="va">category_summary</span> <span class="op">&lt;-</span> <span class="va">foodborne_final</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">ifsac_category</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span></span>
@@ -355,7 +350,7 @@
 24 Grains-beans                214          55      0.257      61</code></pre>
 </div>
 </div>
-<p>Given the considerable variation in sample sizes across food categories, I calculated exact 95% binomial confidence intervals for the proportion of outbreaks with a confirmed etiology within each food category using the <code><a href="https://rdrr.io/r/stats/binom.test.html" class="external-link">binom.test()</a></code> function.</p>
+<p>Given the considerable variation in sample sizes across food categories, I proceeded with exact 95% binomial confidence intervals for the proportion of outbreaks with a confirmed etiology within each food category using the <code><a href="https://rdrr.io/r/stats/binom.test.html" class="external-link">binom.test()</a></code> function.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># exact 95% binomial confidence intervals for each category</span></span>
@@ -403,18 +398,18 @@
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img src="waterborne_files/figure-html/unnamed-chunk-10-1.png" alt="Documented confirmation ranged from 25.7% for grains-beans to 93.0% for sprouts. Categories with fewer outbreaks generally had wider intervals." width="864"></p>
-<figcaption>Proportion of outbreaks with a documented confirmed etiology by IFSAC food category, with 95% binomial confidence intervals.</figcaption></figure>
+<figure><p><img src="waterborne_files/figure-html/unnamed-chunk-9-1.png" alt="documented confirmation ranged from 25.7% for grains-beans to 93.0% for sprouts. categories with fewer outbreaks generally had wider intervals." width="864"></p>
+<figcaption>proportion of outbreaks with a documented confirmed etiology by IFSAC food category, with 95% binomial confidence intervals.</figcaption></figure>
 </div>
 </div>
 </div>
 <p>From the figure above, we see that there is considerable variability in the proportion of outbreaks with a confirmed etiology across food categories. Sprouts and game have the highest observed proportions of confirmed etiologies (93.0% and 92.1%, respectively), whereas grains-beans and crustaceans have the lowest (25.7% and 36.8%, respectively).</p>
 <p>However, there is also considerable variation in the <em>number</em> of reported outbreaks across food categories. For instance, there are 1,067 reported outbreaks associated with fish, compared to only 57 associated with sprouts. As a result, some of these estimates are subject to considerably more uncertainty than others.</p>
-</section><section class="level3"><h3 id="missing-etiology-status-by-food-category">Missing Etiology Status by Food Category<a class="anchor" aria-label="anchor" href="#missing-etiology-status-by-food-category"></a>
+</section><section class="level3"><h3 id="missing-etiology-status-by-food-category">missing etiology status by food category<a class="anchor" aria-label="anchor" href="#missing-etiology-status-by-food-category"></a>
 </h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb24"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># proportion with missing etiology status by food category</span></span>
+<code class="sourceCode R"><span><span class="co"># prop w/ missing etiology status by food category</span></span>
 <span><span class="va">missing_summary</span> <span class="op">&lt;-</span> <span class="va">category_summary</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
 <span>    prop_missing <span class="op">=</span> <span class="va">missing</span> <span class="op">/</span> <span class="va">outbreaks</span></span>
@@ -456,12 +451,12 @@
 </div>
 </div>
 <p>From the above output, we see there is considerable variability in the proportion of missing etiology statuses across food categories, ranging from 0% for game to 45.3% for crustaceans. Additionally, some of the food categories with the lowest observed proportions of confirmed etiologies have relatively large proportions of missing etiology statuses.</p>
-<p>Since I coded missing statuses as 0, categories with more missing information have fewer opportunities to record a confirmation. For example, only 64 of the 117 crustacean outbreaks had a recorded status. The same 43 confirmed outbreaks represent 36.8% of all 117 reports but 67.2% of those 64 reports. This difference motivated my first sensitivity analysis.</p>
-</section><section class="level3"><h3 id="distribution-of-potential-covariates">Distribution of Potential Covariates<a class="anchor" aria-label="anchor" href="#distribution-of-potential-covariates"></a>
+<p>Since I defined missing statuses as 0, categories with more missing information have fewer opportunities to record a confirmation.</p>
+</section><section class="level3"><h3 id="distribution-of-potential-covariates">distribution of potential covariates<a class="anchor" aria-label="anchor" href="#distribution-of-potential-covariates"></a>
 </h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb26"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># distribution of year and outbreak size</span></span>
+<code class="sourceCode R"><span><span class="co"># dist of year and outbreak size</span></span>
 <span><span class="va">foodborne_final</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">illnesses</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
@@ -585,8 +580,8 @@
 53 South Dakota             7</code></pre>
 </div>
 </div>
-<p>The distribution of outbreak sizes is considerably right-skewed, with a mean of 20.7 illnesses and a median of only 6 illnesses per outbreak. Additionally, the median outbreak size varies across food categories. Given that larger outbreaks may receive more extensive investigations, it may be important to account for outbreak size in analysis.</p>
-<p>The reported foodborne outbreaks included in this analysis span from 1998 to 2023. Over such a span of time, changes in investigation and reporting practices are not unreasonable. As a result, accounting for calendar year seems to be a reasonable course of action.</p>
+<p>The distribution of outbreak sizes is considerably right-skewed, with a mean of 20.7 illnesses and a median of only 6 illnesses per outbreak. Additionally, the median outbreak size varies across food categories. Something I think is important to note: larger outbreaks may receive more extensive investigations.</p>
+<p>The reported foodborne outbreaks included in this analysis span from 1998 to 2023. Over such a large interval, changes in investigation and reporting practices are not unreasonable.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># confirmation and missingness over time</span></span>
@@ -617,24 +612,24 @@
 <span>    labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Confirmed"</span>, <span class="st">"Missing"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
-<span>    title <span class="op">=</span> <span class="st">"Etiology Confirmation and Missingness Over Time"</span>,</span>
+<span>    title <span class="op">=</span> <span class="st">"etiology confirmation and missingness over time"</span>,</span>
 <span>    x <span class="op">=</span> <span class="st">"Year"</span>,</span>
-<span>    y <span class="op">=</span> <span class="st">"Proportion of Outbreaks"</span>,</span>
-<span>    color <span class="op">=</span> <span class="st">"Etiology Status"</span></span>
+<span>    y <span class="op">=</span> <span class="st">"proportion of outbreaks"</span>,</span>
+<span>    color <span class="op">=</span> <span class="st">"etiology status"</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img src="waterborne_files/figure-html/unnamed-chunk-15-1.png" alt="Documented confirmation rose from 42.4% to 80.4% between 1998 and 2023. Missing status declined from 41.0% to 4.3%." width="864"></p>
-<figcaption>Each percentage uses all outbreaks in the analytical sample for that year as its denominator. The remaining outbreaks had only suspected causes.</figcaption></figure>
+<figure><p><img src="waterborne_files/figure-html/unnamed-chunk-14-1.png" alt="documented confirmation rose from 42.4% to 80.4% between 1998 and 2023. missing status declined from 41.0% to 4.3%." width="864"></p>
+<figcaption>each percentage uses all outbreaks in the analytical sample for that year as its denominator. the remaining outbreaks had only suspected causes.</figcaption></figure>
 </div>
 </div>
 </div>
 <p>From the figure above, we see the proportion of outbreaks with a documented confirmed etiology increased from 42.4% in 1998 to 80.4% in 2023. Over this same period, the proportion of outbreaks with a <em>missing</em> etiology status decreased from 41.0% to 4.3%. Given that outbreaks with a missing status have been classified as having no documented confirmation, it is possible that some of the increase we see may reflect changes in reporting practices.</p>
-</section><section class="level3"><h3 id="geographic-region">Geographic Region<a class="anchor" aria-label="anchor" href="#geographic-region"></a>
+</section><section class="level3"><h3 id="geographic-region">geographic region<a class="anchor" aria-label="anchor" href="#geographic-region"></a>
 </h3>
-<p>Given the considerable variation in the number of reported outbreaks across states, I grouped the states into the four <a href="https://www.census.gov/programs-surveys/geography/about/glossary.html" class="external-link">U.S. Census Bureau regions</a>. I included the District of Columbia in the South and retained Puerto Rico, Guam, and multistate outbreaks as separate categories.</p>
+<p>Similar to as we have done in earlier class examples/problem sets, I grouped the states into the four region. I included the District of Columbia in the South and retained Puerto Rico, Guam, and multistate outbreaks as separate categories.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># regions and outbreaks outside the regions</span></span>
@@ -671,16 +666,16 @@
 7 West             1687          0.611        0.111</code></pre>
 </div>
 </div>
-<p>Among the four Census regions, the proportion of outbreaks with a documented confirmed etiology ranged from 46.2% in the South to 74.1% in the Northeast. Additionally, 99.0% of the 490 multistate outbreaks had a documented confirmed etiology.</p>
-</section></section><section class="level2"><h2 id="statistical-analysis">Statistical Analysis<a class="anchor" aria-label="anchor" href="#statistical-analysis"></a>
+<p>Among the four regions, the proportion of outbreaks with a documented confirmed etiology ranged from 46.2% in the South to 74.1% in the Northeast. Additionally, 99.0% of the 490 multistate outbreaks had a documented confirmed etiology.</p>
+</section></section><section class="level2"><h2 id="statistical-analysis">statistical analysis<a class="anchor" aria-label="anchor" href="#statistical-analysis"></a>
 </h2>
-<p>Given the binary outcome, I used logistic regression to investigate the association between food category and the odds of documented confirmation. I chose fish as the reference category, as it had the largest number of outbreaks (1,067). I first fit an unadjusted model and then added calendar year, outbreak size, and geographic region in succession.</p>
-<p>I treated calendar year as a categorical variable to allow the odds of confirmation to vary freely from year to year. I used the base 2 logarithm of outbreak size so that a one-unit increase corresponds to a doubling of the number of illnesses. In the fully adjusted model, each food category is compared with fish for outbreaks in the same year and geographic group with the same number of illnesses.</p>
-<section class="level3"><h3 id="logistic-regression-models">Logistic Regression Models<a class="anchor" aria-label="anchor" href="#logistic-regression-models"></a>
+<p>Since the outcome is binary, I chose to use logistic regression to investigate the association between food category and the odds of documented confirmation. I chose fish as the reference category, as it had the largest number of outbreaks (1,067). I first fit an unadjusted model and then added calendar year, outbreak size, and geographic region in succession.</p>
+<p>I treated calendar year as a categorical variable to allow the odds of confirmation to vary from year to year. I used a logarithm of outbreak size so that a one-unit increase corresponds to a <em>doubling</em> of the number of illnesses. In the fully adjusted model, each food category is compared with fish for outbreaks in the same year and geographic group with the same number of illnesses.</p>
+<section class="level3"><h3 id="logistic-regression-models">logistic regression models<a class="anchor" aria-label="anchor" href="#logistic-regression-models"></a>
 </h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb35"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># set the reference categories</span></span>
+<code class="sourceCode R"><span><span class="co"># reference categories</span></span>
 <span><span class="va">model_data</span> <span class="op">&lt;-</span> <span class="va">foodborne_final</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
 <span>    ifsac_category <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/relevel.html" class="external-link">relevel</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">ifsac_category</span><span class="op">)</span>, ref <span class="op">=</span> <span class="st">"Fish"</span><span class="op">)</span>,</span>
@@ -700,12 +695,12 @@
 <span><span class="va">m2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">confirmed</span> <span class="op">~</span> <span class="va">ifsac_category</span> <span class="op">+</span> <span class="va">year</span>,</span>
 <span>          family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">model_data</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># additionally adjusting for outbreak size</span></span>
+<span><span class="co"># also adjusting for outbreak size</span></span>
 <span><span class="va">m3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">confirmed</span> <span class="op">~</span> <span class="va">ifsac_category</span> <span class="op">+</span> <span class="va">year</span> <span class="op">+</span></span>
 <span>            <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log2</a></span><span class="op">(</span><span class="va">illnesses</span><span class="op">)</span>,</span>
 <span>          family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">model_data</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># additionally adjusting for geographic region</span></span>
+<span><span class="co"># also adjusting for geographic region</span></span>
 <span><span class="va">m4</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">confirmed</span> <span class="op">~</span> <span class="va">ifsac_category</span> <span class="op">+</span> <span class="va">year</span> <span class="op">+</span></span>
 <span>            <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log2</a></span><span class="op">(</span><span class="va">illnesses</span><span class="op">)</span> <span class="op">+</span> <span class="va">region</span>,</span>
 <span>          family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">model_data</span><span class="op">)</span></span></code></pre></div>
@@ -754,12 +749,12 @@ Model 2: confirmed ~ ifsac_category + year + log2(illnesses) + region
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
-</section></section><section class="level2"><h2 id="results">Results<a class="anchor" aria-label="anchor" href="#results"></a>
+</section></section><section class="level2"><h2 id="results">results<a class="anchor" aria-label="anchor" href="#results"></a>
 </h2>
-<p>The likelihood ratio test provided strong evidence that the odds of documented confirmation differed across food categories after adjustment (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mn>2</mn></msup><mo>=</mo><mn>719.34</mn></mrow><annotation encoding="application/x-tex">G^2 = 719.34</annotation></semantics></math>, 23 degrees of freedom, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">p &lt; 0.001</annotation></semantics></math>). This test considers all 23 food category coefficients together. I then examined the individual comparisons with fish.</p>
-<section class="level3"><h3 id="unadjusted-and-adjusted-odds-ratios">Unadjusted and Adjusted Odds Ratios<a class="anchor" aria-label="anchor" href="#unadjusted-and-adjusted-odds-ratios"></a>
+<p>The likelihood ratio test (LRT) provided strong evidence that the odds of documented confirmation differed across food categories after adjustment (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mn>2</mn></msup><mo>=</mo><mn>719.34</mn></mrow><annotation encoding="application/x-tex">G^2 = 719.34</annotation></semantics></math>, 23 degrees of freedom, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">p &lt; 0.001</annotation></semantics></math>). This test considers all 23 food category coefficients together. I then examined the individual comparisons with fish.</p>
+<section class="level3"><h3 id="enadjusted-and-adjusted-odds-ratios">enadjusted and adjusted odds ratios<a class="anchor" aria-label="anchor" href="#enadjusted-and-adjusted-odds-ratios"></a>
 </h3>
-<p>An odds ratio (OR) below 1 indicates lower odds of documented confirmation than for fish. I exponentiated the estimated logistic regression coefficients and their 95% Wald confidence limits to obtain ORs and their confidence intervals (CIs).</p>
+<p>An odds ratio (OR) below 1 indicates lower odds of documented confirmation than for fish. I exponentiated the estimated logistic regression coefficients to obtain ORs.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb40"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># unadjusted ORs and 95% CIs</span></span>
@@ -892,13 +887,13 @@ ifsac_categoryVegetable Row Crops   0.156 0.110  0.221</code></pre>
 <span>    breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.025</span>, <span class="fl">0.05</span>, <span class="fl">0.1</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_color_manual</a></span><span class="op">(</span></span>
-<span>    values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Unadjusted"</span> <span class="op">=</span> <span class="st">"grey"</span>,</span>
-<span>               <span class="st">"Adjusted"</span> <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span></span>
+<span>    values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"unadjusted"</span> <span class="op">=</span> <span class="st">"grey"</span>,</span>
+<span>               <span class="st">"adjusted"</span> <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
-<span>    title <span class="op">=</span> <span class="st">"Odds Ratios for Documented Etiology Confirmation"</span>,</span>
-<span>    subtitle <span class="op">=</span> <span class="st">"Reference category: Fish"</span>,</span>
-<span>    x <span class="op">=</span> <span class="st">"Odds Ratio (log scale)"</span>,</span>
+<span>    title <span class="op">=</span> <span class="st">"odds ratios for documented etiology confirmation"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"reference category: fish"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"odds ratio (log scale)"</span>,</span>
 <span>    y <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    color <span class="op">=</span> <span class="cn">NULL</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
@@ -907,20 +902,28 @@ ifsac_categoryVegetable Row Crops   0.156 0.110  0.221</code></pre>
 <span>    legend.position <span class="op">=</span> <span class="st">"bottom"</span>,</span>
 <span>    panel.grid.minor <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
-</details><div class="cell-output-display">
+</details><div class="cell-output cell-output-stderr">
+<pre><code>Warning: No shared levels found between `names(values)` of the manual scale and the
+data's colour values.
+No shared levels found between `names(values)` of the manual scale and the
+data's colour values.
+No shared levels found between `names(values)` of the manual scale and the
+data's colour values.</code></pre>
+</div>
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img src="waterborne_files/figure-html/unnamed-chunk-22-1.png" alt="Forest plot of 23 comparisons with fish. Grains-beans had the lowest adjusted odds ratio. The estimate for sprouts moved close to one after adjustment." width="960"></p>
-<figcaption>Unadjusted and adjusted ORs with 95% Wald CIs for documented etiology confirmation (fish as the reference category).</figcaption></figure>
+<figure><p><img src="waterborne_files/figure-html/unnamed-chunk-21-1.png" alt="Forest plot of 23 comparisons with fish. Grains-beans had the lowest adjusted odds ratio. The estimate for sprouts moved close to one after adjustment." width="960"></p>
+<figcaption>unadjusted and adjusted ORs with 95% Wald CIs for documented etiology confirmation (fish as the reference category).</figcaption></figure>
 </div>
 </div>
 </div>
-<p>From the figure above, we see that adjustment for calendar year, outbreak size, and geographic region resulted in a decrease in the estimated OR for each of the 23 food categories relative to fish. Of these 23 categories, 17 had adjusted 95% confidence intervals that fell entirely below 1.</p>
+<p>From the figure above, we see that adjustment for calendar year, outbreak size, and geographic region resulted in a <em>decrease</em> in the estimated OR for each of the 23 food categories relative to fish. Of these 23 categories, 17 had adjusted 95% confidence intervals that fell entirely below 1.</p>
 <p>In particular, outbreaks associated with grains-beans had the lowest estimated adjusted odds of having a documented confirmed etiology. After accounting for calendar year, outbreak size, and geographic region, outbreaks associated with grains-beans had approximately 95.9% lower odds of having a documented confirmed etiology compared to outbreaks associated with fish (OR 0.041, 95% CI 0.028–0.060).</p>
-</section><section class="level3"><h3 id="changes-following-adjustment">Changes Following Adjustment<a class="anchor" aria-label="anchor" href="#changes-following-adjustment"></a>
+</section><section class="level3"><h3 id="changes-following-adjustment">changes following adjustment<a class="anchor" aria-label="anchor" href="#changes-following-adjustment"></a>
 </h3>
 <p>Sprouts had the highest observed proportion of outbreaks with a confirmed cause (53 of 57). The unadjusted OR relative to fish was 3.681 (95% CI 1.320–10.264), whereas the adjusted OR was 0.923 (95% CI 0.295–2.881). Similarly, the estimated OR for nuts-seeds decreased from 1.556 to 0.113. I compared the estimates across successive models to see when these changes occurred.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb46"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb47"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ORs across successive models</span></span>
 <span><span class="va">or_comparison</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
 <span>  category <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">or_unadj</span><span class="op">)</span>,</span>
@@ -965,10 +968,10 @@ ifsac_categoryVegetable Row Crops   0.156 0.110  0.221</code></pre>
 23 Vegetable Row Crops        0.673 0.535     0.222          0.156</code></pre>
 </div>
 </div>
-<p>Adding outbreak size decreased the estimated OR for every food category relative to fish. For sprouts, the OR fell from 3.57 to 1.60 at this step. The median outbreak involved 20 illnesses for sprouts and only 3 for fish.</p>
+<p>Adding outbreak size decreased the estimated OR for every food category relative to fish. For sprouts, the OR fell from 3.57 to 1.60. The median outbreak involved 20 illnesses for sprouts and only 3 for fish.</p>
 <p>Adding geographic region further reduced the OR for sprouts to 0.92 and the OR for nuts-seeds from 0.50 to 0.11. Since 485 of the 490 multistate outbreaks had a documented confirmed cause, I was interested in how often these food categories were involved in multistate outbreaks.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb48"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb49"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># dist of multistate outbreaks across food categories</span></span>
 <span><span class="va">model_data</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">ifsac_category</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -1013,13 +1016,13 @@ ifsac_categoryVegetable Row Crops   0.156 0.110  0.221</code></pre>
 24 Other Poultry              13          0          0                         0</code></pre>
 </div>
 </div>
-<p>Multistate outbreaks accounted for 34 of 57 outbreaks involving sprouts (59.6%) and 25 of 33 involving nuts-seeds (75.8%), compared with 15 of 1,067 involving fish (1.4%). All 59 multistate outbreaks involving sprouts or nuts-seeds had a documented confirmed cause.</p>
-</section><section class="level3"><h3 id="sensitivity-analysis">Sensitivity Analysis<a class="anchor" aria-label="anchor" href="#sensitivity-analysis"></a>
+<p>Multistate outbreaks accounted for 34 of 57 outbreaks involving sprouts (59.6%) and 25 of 33 involving nuts-seeds (75.8%), compared with 15 of 1,067 involving fish (1.4%). All 59 multistate outbreaks involving sprouts or nuts-seeds had a documented <em>confirmed cause</em>.</p>
+</section><section class="level3"><h3 id="sensitivity-analysis">sensitivity analysis<a class="anchor" aria-label="anchor" href="#sensitivity-analysis"></a>
 </h3>
-<p>I refit the adjusted model twice. First, I restricted the analysis to the 4,791 outbreaks with a recorded etiology status. This comparison asks how often a cause was confirmed among reports that listed a suspected or confirmed cause. Second, I excluded the 490 multistate outbreaks from the original sample, leaving 5,276 outbreaks. I kept reports with missing status in this second analysis.</p>
+<p>I refit the adjusted model twice. First, restricting to the 4,791 outbreaks with a recorded etiology status. Second, excluding the 490 multistate outbreaks from the original sample, leaving 5,276 outbreaks. I kept reports with missing status in this second analysis.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb50"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># exclude outbreaks with missing etiology status</span></span>
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb51"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># exclude outbreaks w/ missing etiology status</span></span>
 <span><span class="va">m5</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">confirmed</span> <span class="op">~</span> <span class="va">ifsac_category</span> <span class="op">+</span> <span class="va">year</span> <span class="op">+</span></span>
 <span>            <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log2</a></span><span class="op">(</span><span class="va">illnesses</span><span class="op">)</span> <span class="op">+</span> <span class="va">region</span>,</span>
 <span>          family <span class="op">=</span> <span class="va">binomial</span>,</span>
@@ -1035,7 +1038,7 @@ ifsac_categoryVegetable Row Crops   0.156 0.110  0.221</code></pre>
 </details>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb51"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb52"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># compare primary and sensitivity analyses</span></span>
 <span><span class="va">sensitivity_comparison</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
 <span>  category <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">or_adj</span><span class="op">)</span>,</span>
@@ -1081,12 +1084,12 @@ ifsac_categoryVegetable Row Crops   0.156 0.110  0.221</code></pre>
 </div>
 <p>Excluding outbreaks with missing status moved four estimates across 1. I checked the confidence intervals for these four comparisons with fish.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb53"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># compare the intervals for the four estimates that crossed 1</span></span>
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb54"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># intervals for the four estimates that crossed 1</span></span>
 <span><span class="va">or_known</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>OR <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">m5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint.default</a></span><span class="op">(</span><span class="va">m5</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">or_known</span> <span class="op">&lt;-</span> <span class="va">or_known</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">or_adj</span><span class="op">)</span>, <span class="op">]</span></span>
 <span></span>
-<span><span class="co"># identify estimates on opposite sides of 1</span></span>
+<span><span class="co"># estimates on opposite sides of 1</span></span>
 <span><span class="va">crossed</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">or_adj</span><span class="op">[</span>, <span class="st">"OR"</span><span class="op">]</span> <span class="op">&lt;</span> <span class="fl">1</span> <span class="op">&amp;</span> <span class="va">or_known</span><span class="op">[</span>, <span class="st">"OR"</span><span class="op">]</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|</span></span>
 <span>           <span class="op">(</span><span class="va">or_adj</span><span class="op">[</span>, <span class="st">"OR"</span><span class="op">]</span> <span class="op">&gt;</span> <span class="fl">1</span> <span class="op">&amp;</span> <span class="va">or_known</span><span class="op">[</span>, <span class="st">"OR"</span><span class="op">]</span> <span class="op">&lt;</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">or_adj</span><span class="op">[</span><span class="va">crossed</span>, <span class="op">]</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
@@ -1097,7 +1100,7 @@ ifsac_categoryOther Aquatic Animals 0.980 0.214  4.486
 ifsac_categoryOther Meat            0.746 0.207  2.696
 ifsac_categorySprouts               0.923 0.295  2.881</code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb55"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb56"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">or_known</span><span class="op">[</span><span class="va">crossed</span>, <span class="op">]</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>                                       OR 2.5 % 97.5 %
@@ -1107,12 +1110,12 @@ ifsac_categoryOther Meat            1.593 0.205 12.350
 ifsac_categorySprouts               2.471 0.322 18.977</code></pre>
 </div>
 </div>
-<p>For eggs, other aquatic animals, other meat, and sprouts, the 95% CIs included 1 in both analyses. For instance, the OR for sprouts increased from 0.92 to 2.47, but the interval in the restricted sample ranged from 0.32 to 18.98. With so much uncertainty, the direction of this association is difficult to determine.</p>
-<p>Excluding multistate outbreaks had relatively little impact on most estimates. For example, the OR for sprouts changed from 0.923 to 0.893, and the OR for grains-beans changed from 0.041 to 0.040. The primary model already accounted for multistate status as a separate geographic group.</p>
-<p>I repeated the overall likelihood ratio test for food category within each restricted sample.</p>
+<p>For eggs, other aquatic animals, other meat, and sprouts, the 95% CIs included 1 in both analyses. The interval in the restricted sample ranged from 0.32 to 18.98. With so much uncertainty, the direction of this association is difficult to determine.</p>
+<p>Excluding multistate outbreaks had relatively little impact on most estimates. For example, the OR for sprouts changed from 0.923 to 0.893, and the OR for grains-beans changed from 0.041 to 0.040.</p>
+<p>I repeated the overall LRT for food category within each restricted sample.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb57"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># reduced model for reports with a recorded status</span></span>
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb58"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># reduced model for reports w/ a recorded status</span></span>
 <span><span class="va">m5_reduced</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/update.html" class="external-link">update</a></span><span class="op">(</span><span class="va">m5</span>, <span class="va">.</span> <span class="op">~</span> <span class="va">.</span> <span class="op">-</span> <span class="va">ifsac_category</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># reduced model for reports excluding multistate outbreaks</span></span>
@@ -1131,7 +1134,7 @@ Model 2: confirmed ~ ifsac_category + year + log2(illnesses) + region
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb59"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb60"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/anova.html" class="external-link">anova</a></span><span class="op">(</span><span class="va">m6_reduced</span>, <span class="va">m6</span>, test <span class="op">=</span> <span class="st">"LRT"</span><span class="op">)</span></span></code></pre></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>Analysis of Deviance Table
@@ -1146,11 +1149,11 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 <p>Food category remained associated with documented confirmation in both restricted samples (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mn>2</mn></msup><mo>=</mo><mn>450.54</mn></mrow><annotation encoding="application/x-tex">G^2 = 450.54</annotation></semantics></math> after excluding missing statuses and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mn>2</mn></msup><mo>=</mo><mn>720.35</mn></mrow><annotation encoding="application/x-tex">G^2 = 720.35</annotation></semantics></math> after excluding multistate outbreaks, each with 23 degrees of freedom and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">p &lt; 0.001</annotation></semantics></math>).</p>
-</section><section class="level3"><h3 id="model-diagnostics">Model Diagnostics<a class="anchor" aria-label="anchor" href="#model-diagnostics"></a>
+</section><section class="level3"><h3 id="model-diagnostics">model diagnostics<a class="anchor" aria-label="anchor" href="#model-diagnostics"></a>
 </h3>
 <p>I assumed that each doubling of outbreak size was associated with the same change in the log odds of confirmation. To check for curvature, I added a quadratic term for log-transformed outbreak size and compared the two models.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb61"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb62"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m_quad</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/update.html" class="external-link">update</a></span><span class="op">(</span><span class="va">m4</span>, <span class="va">.</span> <span class="op">~</span> <span class="va">.</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log2</a></span><span class="op">(</span><span class="va">illnesses</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/anova.html" class="external-link">anova</a></span><span class="op">(</span><span class="va">m4</span>, <span class="va">m_quad</span>, test <span class="op">=</span> <span class="st">"LRT"</span><span class="op">)</span></span></code></pre></div>
 </details><div class="cell-output cell-output-stdout">
@@ -1164,17 +1167,17 @@ Model 2: confirmed ~ ifsac_category + year + log2(illnesses) + region +
 2      5709     5923.9  1 1.6623e-06    0.999</code></pre>
 </div>
 </div>
-<p>The quadratic term did little to improve model fit (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.999</mn></mrow><annotation encoding="application/x-tex">p = 0.999</annotation></semantics></math>), so I retained the simpler model. This check addresses quadratic curvature only.</p>
+<p>The quadratic term did little to improve model fit (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.999</mn></mrow><annotation encoding="application/x-tex">p = 0.999</annotation></semantics></math>), so I chose to continue with the more parsimonious model.</p>
 <p>I also used Cook’s distance to identify the observation with the greatest estimated influence on the fitted model. I then refit the model without that observation to see how much the food category estimates changed.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb63"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb64"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cook</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/influence.measures.html" class="external-link">cooks.distance</a></span><span class="op">(</span><span class="va">m4</span><span class="op">)</span></span>
 <span><span class="va">i</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.max</a></span><span class="op">(</span><span class="va">cook</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">cook</span><span class="op">)</span></span></code></pre></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.00999255</code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb65"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb66"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model_data</span><span class="op">[</span><span class="va">i</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ifsac_category"</span>, <span class="st">"year"</span>, <span class="st">"illnesses"</span>, <span class="st">"confirmed"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 4
@@ -1182,7 +1185,7 @@ Model 2: confirmed ~ ifsac_category + year + log2(illnesses) + region +
   &lt;fct&gt;                 &lt;fct&gt;     &lt;int&gt;     &lt;dbl&gt;
 1 Other Aquatic Animals 2016          3         0</code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb67"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb68"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># leave out this report for diagnostic only</span></span>
 <span><span class="va">m_check</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/update.html" class="external-link">update</a></span><span class="op">(</span><span class="va">m4</span>, data <span class="op">=</span> <span class="va">model_data</span><span class="op">[</span><span class="op">-</span><span class="va">i</span>, <span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">or_check</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">m_check</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">or_adj</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
@@ -1204,22 +1207,14 @@ Model 2: confirmed ~ ifsac_category + year + log2(illnesses) + region +
 3 Other Meat              0.746       0.746   0.000338</code></pre>
 </div>
 </div>
-<p>The largest Cook’s distance was 0.010. The report involved one of only 14 outbreaks in the Other Aquatic Animals category. Omitting it changed that category’s OR from 0.98 to 2.02, while the other 22 ORs changed by less than 0.01 each. I kept this report in the primary analysis since I had no evidence that it was recorded incorrectly.</p>
-</section></section><section class="level2"><h2 id="discussion-and-limitations">Discussion and Limitations<a class="anchor" aria-label="anchor" href="#discussion-and-limitations"></a>
+<p>The largest Cook’s distance was 0.010. The report involved one of only 14 outbreaks in the Other Aquatic Animals category. Omitting it changed that category’s OR from 0.98 to 2.02, while the other 22 ORs changed by <em>less than 0.01 each</em>. I kept this report in the primary analysis since there seems to be no evidence that it was recorded incorrectly.</p>
+</section></section><section class="level2"><h2 id="discussion-and-limitations">discussion and limitations<a class="anchor" aria-label="anchor" href="#discussion-and-limitations"></a>
 </h2>
 <p>Among reported outbreaks with a single identified food category, the odds of documenting a confirmed cause differed by category even after accounting for year, outbreak size, and geography. The comparison between grains-beans and fish was particularly consistent. The adjusted OR was 0.041 in the primary analysis, 0.048 when I excluded outbreaks with missing statuses, and 0.040 when I excluded multistate outbreaks.</p>
-<p>I was initially surprised that sprouts had the highest observed proportion of confirmed causes, yet the adjusted OR relative to fish was close to 1. The outbreaks involving these two foods differed considerably in size and in how often they involved multiple states. The adjusted analysis compares outbreaks with similar characteristics. Only 23 outbreaks involving sprouts occurred in a single jurisdiction. The wide interval for sprouts leaves room for both lower and higher odds of confirmation relative to fish. The changes in the ORs alone cannot establish why the estimates differed.</p>
-<section class="level3"><h3 id="who-is-represented-in-this-analysis">Who is represented in this analysis?<a class="anchor" aria-label="anchor" href="#who-is-represented-in-this-analysis"></a>
-</h3>
-<p>Only 5,766 of the 24,729 foodborne outbreaks in the dataset had a single identified food category. An investigation that identifies the food involved may also be more likely to identify a cause. Additionally, reporting practices vary across states <span class="citation" data-cites="White2022">(<a href="#ref-White2022" role="doc-biblioref">White et al. 2022</a>)</span>. Grouping states into regions cannot account for all of these differences. Consequently, my findings apply most directly to reported outbreaks with a single identified food category. These data cannot tell us how likely someone is to become ill after eating a particular food.</p>
-</section><section class="level3"><h3 id="what-does-a-missing-status-mean">What does a missing status mean?<a class="anchor" aria-label="anchor" href="#what-does-a-missing-status-mean"></a>
-</h3>
-<p>For the 975 outbreaks with missing status, I could not distinguish a cause that investigators never confirmed from one that was confirmed but never recorded. This distinction is especially important when comparing categories with very different proportions of missing etiology statuses. Restricting the analysis to recorded statuses changes which outbreaks are included and may introduce selection bias. A useful next step would be to determine whether the original investigation records distinguish these two situations.</p>
-</section><section class="level3"><h3 id="precision-and-interpretation">Precision and interpretation<a class="anchor" aria-label="anchor" href="#precision-and-interpretation"></a>
-</h3>
-<p>I treated outbreaks as independent observations and assumed a common food category association across years, outbreak sizes, and geographic groups. Reports from the same jurisdiction may share investigation practices, which could affect the precision of the estimates. Some food categories were also represented by very few outbreaks, as illustrated by the influence of one report on the estimate for Other Aquatic Animals.</p>
+<p>Initially, I was a bit surprised that sprouts had the highest observed proportion of confirmed causes, yet the adjusted OR relative to fish was close to 1. The outbreaks involving these two foods differed considerably in size and in how often they involved multiple states. The adjusted analysis compares outbreaks with similar characteristics. Only 23 outbreaks involving sprouts occurred in a single jurisdiction. The wide interval for sprouts leaves room for both lower and higher odds of confirmation relative to fish.</p>
+<p>Restricting the analysis to recorded statuses changes which outbreaks are included and may introduce selection bias. A useful next step would be to determine whether the original investigation records distinguish these two situations.</p>
 <p>I made 23 comparisons with fish and did not adjust the individual confidence intervals for multiple comparisons. I therefore place more weight on the overall test of food category and treat the individual comparisons as exploratory. The results support an association with documented confirmation, but they do not establish that the food itself makes a cause easier or harder to confirm.</p>
-</section></section><section class="level2"><h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</section><section class="level2"><h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-DeweyMattia2018" class="csl-entry" role="listitem">

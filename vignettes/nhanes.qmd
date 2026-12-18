@@ -1,0 +1,297 @@
+---
+title: "testosterone, physical activity, and diabetes among adult men"
+author: "Austin Cortes"
+format: {html: {code-fold: true}}
+bibliography: refs.bib
+vignette: >
+  %\VignetteIndexEntry{Testosterone, Physical Activity, and Self-Reported Diabetes Among Adult Men}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+## abstract
+
+I used resampled data from the 2011-2012 National Health and Nutrition Examination Survey (NHANES) to look into how serum total testosterone concentrations and recreational physical activity were associated with the odds of self-reported diabetes among adult men. The 1,721 observations in my analysis represented 1,005 unique men. I proceeded with both variables in a logistic regression model along with age and BMI.
+
+I found no clear association between total testosterone and self-reported diabetes (OR per 100 ng/dL increase = 0.927, 95% CI [0.837, 1.027]). Men who reported engaging in moderate or vigorous recreational activity had lower estimated odds of reporting diabetes than those who did not (OR = 0.632, 95% CI [0.452, 0.883]). However, after restricting the analysis to one observation per individual, the estimated OR for physical activity increased to 0.834 (95% CI [0.555, 1.251]). The estimate for testosterone changed very little, while the strength of the association for physical activity depended on how repeated observations were dealt with.
+
+## background and motivation
+
+In their analysis of NHANES III, @Selvin2007 found that lower concentrations of free and bioavailable testosterone were associated with higher odds of diabetes among men. What I found particularly interesting was that the authors found no clear association between *total* testosterone and diabetes (after accounting for age, race/ethnicity, and adiposity).
+
+Additionally, previous research has identified an association between higher levels of physical activity and a lower incidence of type 2 diabetes [@Smith2016].
+
+So, my question of interest in terms of the variables of the dataset is: 
+
+"Among adult men, how are serum total testosterone concentrations and recreational physical activity jointly associated with the odds of self-reported diabetes after accounting for age and BMI?"
+
+## data and data "engineering"
+
+The CDC's National Center for Health Statistics conducts [NHANES](https://www.cdc.gov/nchs/nhanes/about/index.html). Participants answer questions about their health and have a physical examination as well as laboratory testing. I used the resampled `NHANES` dataset from the [NHANES R package](https://cran.r-project.org/package=NHANES) (version 2.1.4), which contains 10,000 observations from the 2009-2010 and 2011-2012 survey cycles.
+
+```{r}
+#| message: false
+#| warning: false
+library(dplyr)
+library(ggplot2)
+data("NHANES", package = "NHANES")
+```
+
+I chose to restrict the dataset to men 18 years of age or older and selected the following variables of interest.
+
+- `Diabetes` indicates whether a participant reported being told by a health professional that he had diabetes. (note: this does not distinguish between *types* of diabetes)
+- `Testosterone` is the total serum testosterone concentration in ng/dL.
+- `PhysActive` indicates whether a participant reported engaging in "moderate or vigorous recreational activity", including sports and exercise (someone who answered "No" may still be physically active at work).
+- `Age` is recorded in years, with participants 80 years or older recorded as 80. 
+- `BMI` is body mass index in $kg/m^2$.
+
+```{r}
+# existence of testosterone measurements (by survey cycle)
+men <- NHANES |>
+  filter(Gender == "male", Age >= 18) |>
+  select(ID, SurveyYr, Age, BMI, Testosterone, PhysActive, Diabetes)
+
+men |>
+  group_by(SurveyYr) |>
+  summarise(
+    observations = n(),
+    with_testosterone = sum(!is.na(Testosterone))
+  )
+```
+
+From the above output, we see that none of the 1,835 observations from 2009-2010 have a recorded testosterone measurement. Seeing as this variable was only available in 2011-2012, I will restrict the remainder of my analysis to 2011-2012.
+
+### missing data and repeats
+
+```{r}
+men_2011 <- men |>
+  filter(SurveyYr == "2011_12") 
+
+# num missing vals for each var
+colSums(is.na(men_2011))
+
+# keep observs w/ complete info
+nhanes_final <- men_2011 |>
+  tidyr::drop_na()
+
+nhanes_final |>
+  summarise(
+    observations = n(),
+    unique_ids = n_distinct(ID),
+    diabetes = sum(Diabetes == "Yes"),
+    pct_diabetes = round(100 * mean(Diabetes == "Yes"), 1)
+  )
+```
+
+Of the 1,851 observations from 2011-2012, 121 were missing testosterone and 9 were missing BMI. This left 1,721 observations, of which 186 (10.8%) had a reported diabetes diagnosis.
+
+If you look at the number of unique IDs, these 1,721 observations only represent 1,005 men. Some men appear more than once because the authors of the R package resampled the data to account for the oversampling of certain groups in NHANES. I ended up keeping these observations in the summaries below. As a result, the percentages describe the *resampled dataset* and should be interpreted cautiously if there are any attempts at generalization.
+
+## exploratory data analysis
+
+### participant characteristics by diabetes status
+
+```{r}
+nhanes_final |>
+  group_by(Diabetes) |>
+  summarise(
+    n = n(),
+    median_age = median(Age),
+    median_bmi = median(BMI),
+    median_T = round(median(Testosterone), 1),
+    pct_active = round(100 * mean(PhysActive == "Yes"), 1)
+  )
+```
+
+Men who reported having diabetes tended to have lower median testosterone concentration (326 vs. 394 ng/dL) and higher median BMI (30.2 vs. 27.8 $kg/m^2$). Additionally, 37.1% reported engaging in moderate or vigorous recreational activity, compared with 58.1% of those who did not report having diabetes. This led me to wonder if the difference in median testosterone would appear within both activity groups.
+
+### testosterone and physical activity
+
+```{r}
+#| fig-width: 8
+#| fig-height: 5
+#| fig-cap: "distribution of total testosterone by self-reported diabetes status (within each recreational activity group)"
+
+ggplot(nhanes_final, aes(x = PhysActive, y = Testosterone, fill = Diabetes)) +
+  geom_boxplot(outlier.alpha = 0.4) +
+  scale_fill_manual(values = c("No" = "blue", "Yes" = "red")) +
+  labs(
+    x = "reported moderate or vigorous recreational activity",
+    y = "total testosterone (ng/dL)",
+    fill = "reported diabetes"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+In both activity groups, median testosterone concentration was lower among men who reported having diabetes. However, there was considerable overlap in the interquartile ranges in both groups.
+
+```{r}
+# prop reporting diabetes w/in each activity group
+nhanes_final |>
+  group_by(PhysActive) |>
+  summarise(
+    n = n(),
+    diabetes = sum(Diabetes == "Yes"),
+    pct_diabetes = round(100 * mean(Diabetes == "Yes"), 1),
+    median_age = median(Age),
+    median_bmi = median(BMI)
+  )
+```
+
+Looking at the proportions within each activity group, 7.2% (69/961) of those who reported recreational activity also reported having diabetes, compared with 15.4% (117/760) of those who did not report recreational activity. However, there was also a *10-year difference* in median age between these groups (41 vs. 51 years). Given the age differences in both tables, it may be interesting to look into how these comparisons change after accounting for age and BMI.
+
+## statistical analysis
+
+### logistic regression models
+
+```{r}
+# rescale testosterone
+model_data <- nhanes_final |>
+  mutate(testosterone_100 = Testosterone / 100)
+
+# unadjusted mods
+m1 <- glm(Diabetes ~ testosterone_100,
+          family = binomial,
+          data = model_data)
+
+m2 <- glm(Diabetes ~ PhysActive,
+          family = binomial,
+          data = model_data)
+
+# adjusted mod
+m3 <- glm(Diabetes ~ testosterone_100 + PhysActive + Age + BMI,
+          family = binomial,
+          data = model_data)
+
+summary(m1)
+summary(m2)
+summary(m3)
+```
+
+### odds ratios and confidence intervals
+
+```{r}
+# unadjusted testosterone
+round(exp(cbind(OR = coef(m1), confint.default(m1))), 3)
+
+# unadjusted physical activity
+round(exp(cbind(OR = coef(m2), confint.default(m2))), 3)
+
+# adjusted mod
+round(exp(cbind(OR = coef(m3), confint.default(m3))), 3)
+```
+
+From the output, we see that both testosterone concentrations and physical activity were *negatively* associated with the odds of self-reported diabetes in their respective unadjusted models. Specifically, a 100 ng/dL increase in testosterone concentration was associated with approximately 21.7% lower odds of diabetes (OR = 0.783, 95% CI [0.709, 0.865]). Additionally, men who reported engaging in moderate or vigorous recreational activity had approximately 57.5% lower odds of diabetes compared with those who did not (OR = 0.425, 95% CI [0.310, 0.582]).
+
+However, after adjusting for testosterone and physical activity (as well as accounting for age and BMI) both associations were considerably attenuated. The estimated OR associated with a 100 ng/dL increase in testosterone rose to 0.927 (95% CI [0.837, 1.027]), and was *no longer statistically significant* at the 0.05 significance level. This finding is consistent with that of @Selvin2007, who also found no statistically significant association between total testosterone concentrations and diabetes after adjustment.
+
+Conversely, physical activity remained statistically significant following adjustment (OR = 0.632, 95% CI [0.452, 0.883]). That is, holding testosterone concentration, age, and BMI constant, men who reported engaging in moderate or vigorous recreational activity had approximately 36.8% lower odds of self-reported diabetes compared with those who did not.
+
+### sensitivity analysis
+
+As mentioned before, the 1,721 observations included only constitute 1,005 unique individuals. Given that logistic regression assumes independence between observations, the inclusion of repeated observations has the potential to influence both the estimated regression coefficients and their corresponding standard errors.
+
+So, I refit the model, with only one observation per individual.
+
+```{r}
+# unique individuals
+model_unique <- model_data |>
+  distinct(ID, .keep_all = TRUE)
+
+nrow(model_unique)
+
+# refit adjusted model
+m4 <- glm(Diabetes ~ testosterone_100 + PhysActive + Age + BMI,
+          family = binomial,
+          data = model_unique)
+
+summary(m4)
+```
+
+```{r}
+# comp adjusted ORs
+round(cbind(
+  original = exp(coef(m3)),
+  unique = exp(coef(m4))
+), 3)
+
+# CIs for sensitivity model
+round(exp(cbind(OR = coef(m4), confint.default(m4))), 3)
+```
+
+Restriction seemed to have relatively little impact on the estimated associations between testosterone concentration, age, BMI, and the odds of self-reported diabetes. The estimated OR associated with a 100 ng/dL increase in testosterone concentration decreased slightly from 0.927 to 0.919 (95% CI [0.811, 1.040]).
+
+However, the estimated association between physical activity and diabetes was considerably attenuated. The estimated OR increased from 0.632 to 0.834 (95% CI [0.555, 1.251]), and so the association is no longer statistically significant (p = 0.380). Additionally, the confidence intervals for all four variables widened following the exclusion of repeated observations.
+
+Something I believe is worth nothing, is that the original dataset was resampled to account for the oversampling of certain subpopulations. Thus, removing repeated observations also changes the relative representation of individuals in the dataset, but this is of course speculation.
+
+### predicted probabilities
+
+To better visualize the estimated associations, I found the predicted probability of self-reported diabetes across a range of testosterone concentrations for both physically active and inactive men (holding age and BMI constant at their respective sample medians).
+
+```{r}
+# dataset for predictions
+pred_data <- expand.grid(
+  testosterone_100 = seq(1, 8, by = 0.1),
+  PhysActive = c("No", "Yes"),
+  Age = median(model_data$Age),
+  BMI = median(model_data$BMI)
+)
+
+# predicted probs from adjusted model
+pred_data$probability <- predict(m3, newdata = pred_data,
+                                 type = "response")
+```
+
+```{r}
+# viz predicted probs
+ggplot(pred_data,
+       aes(x = testosterone_100 * 100,
+           y = probability,
+           color = PhysActive)) +
+  geom_line(linewidth = 1) +
+  scale_color_manual(values = c("No" = "red",
+                                "Yes" = "blue")) +
+  scale_y_continuous(labels = scales::label_percent()) +
+  labs(
+    title = "predicted probability of self-reported diabetes",
+    subtitle = "holding age and BMI constant at their sample medians",
+    x = "total testosterone (ng/dL)",
+    y = "predicted probability",
+    color = "physically active"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+From the visualization, we see that the predicted probability of self-reported diabetes decreases as testosterone concentrations increases, for both physically active and inactive men. Additionally, physically active men have a lower predicted probability of self-reported diabetes acrosss testosterone concentrations.
+
+For instance, among men aged 46 years with a BMI of 28 $kg/m^2$ and a testosterone concentration of 400 ng/dL, the predicted probability of self-reported diabetes was approximately 8.4% for physically inactive men and 5.5% for physically active men. However, given the results of the sensitivity analysis and the lack of statistical significance associated with testosterone concentration following adjustment, these findings should be interpreted with caution.
+
+## discussion
+
+The primary objective of this analysis was to investigate how serum testosterone concentrations and physical activity were associated with the odds of self-reported diabetes among adult men. While both variables exhibited statistically significant *negative* associations with diabetes status in their respective unadjusted models, the magnitude of both associations decreased considerably following adjustment for the other variables of interest.
+
+One finding I found particularly interesting was the attenuation of the association between testosterone concentration and diabetes status following adjustment. As mentioned before, these findings are consistent with those of @Selvin2007.
+
+While physical activity remained statistically significant in the adjusted model, the sensitivity analysis suggests that this finding is sensitive to the inclusion of repeated observations. Thus, I would be hesitant to draw concrete conclusions regarding the strength of this association.
+
+## limitations
+
+There are several limitations to consider about this analysis.
+
+- Given the cross-sectional nature of NHANES, temporal relationships between the exposures and outcome of interest cannot be established.
+
+- Both diabetes status and physical activity were self-reported, potentially introducing misclassification.
+
+- The inclusion of repeated observations may violate the independence assumption of logistic regression, potentially resulting in underestimated standard errors. Additionally, the use of a resampled teaching dataset limits the generalizability of these findings.
+
+- While I accounted for age and BMI, other characteristics (dietary habits, smoking status, etc) may also influence the observed associations.
+
+
+## References
+
+::: {#refs}
+:::
+

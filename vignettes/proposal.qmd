@@ -3,6 +3,10 @@ title: "BST 260 Final Project Proposal"
 author: "Austin Cortes"
 format: html
 bibliography: refs.bib
+vignette: >
+  %\VignetteIndexEntry{BST 260 Final Project Proposal}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
 ---
 
 **To:** BST260 Teaching Team, Fall 2026

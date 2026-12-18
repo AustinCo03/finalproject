@@ -2,7 +2,9 @@
 
 ### All vignettes
 
+- [testosterone, physical activity, and diabetes among adult
+  men](https://austinco03.github.io/finalproject/articles/nhanes.md):
 - [BST 260 Final Project
   Proposal](https://austinco03.github.io/finalproject/articles/proposal.md):
-- [Food Category and Etiology Confirmation in U.S. Foodborne Disease
-  Outbreaks](https://austinco03.github.io/finalproject/articles/waterborne.md):
+- [food category and etiology confirmation in U.S. foodborne disease
+  outbreaks](https://austinco03.github.io/finalproject/articles/waterborne.md):

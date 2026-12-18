@@ -1,4 +1,5 @@
-# BST 260 final project - Investigating public health outcomes
+# finalproject
+## investigating public health outcomes
 
 **Austin Cortes**
 
@@ -6,21 +7,43 @@
 
 BST 260, fall 2026
 
-## Overview
+## overview
 
-This project aims to explore two public health questions using publicly available datasets from the CDC. With the skills and strategies I have learned in BST 260, as well as some from other classes, I investigate foodborne disease outbreak etiology and the prevalence of diabetes among adult men.
+The aim of this project is to explore two public health questions using the "waterborne" and "NHANES" 
+public datasets. With hopes of presenting an adequate culmination of knowledge gained in the last semester, 
+I investigate foodborne disease outbreak etiology and the prevalence of diabetes among adult men.
 
-## 1. Foodborne disease outbreaks
+## 1. foodborne disease outbreaks
 
-How often do outbreak investigators document a confirmed cause, and does this differ by food category? Among 5,766 reported U.S. foodborne outbreaks with a single identified food category from 1998 to 2023, 62.6% had a documented confirmed cause. The odds of confirmation varied by food category after accounting for year, outbreak size, and geographic region.
+For the waterborne dataset, I started with the following question:
 
-[Read the outbreak analysis](https://austinco03.github.io/finalproject/articles/waterborne.html) to see why the comparison between sprouts and fish changed after adjustment and how missing reports affected the results.
+"How often do outbreak investigators document a confirmed cause, and does this differ by food category?"
+
+Here is a brief summary of the findings:
+Among 5,766 reported U.S. foodborne outbreaks with a single identified food category from 1998 to 2023, 
+62.6% had a documented confirmed cause. The odds of confirmation varied by food category after accounting 
+for year, outbreak size, and geographic region.
+
+![Unadjusted and adjusted odds ratios for confirmation of an outbreak cause by food category, with fish as the reference group and 95% confidence intervals.](man/figures/outbreak-odds-ratios.png)
+
+To see the entire analysis, you can direct your attention to [this page](https://austinco03.github.io/finalproject/articles/waterborne.html).
 
 ## 2. testosterone, physical activity, and diabetes
 
-Question of interest: Among US adult men, how are serum testosterone concentrations and physical activity associated with the odds of self-reported diabetes?
+For the NHANES dataset, I started with the following question:
+"Among adult men, how are serum testosterone concentrations and physical activity associated with 
+the odds of self-reported diabetes?"
 
-Using the NHANES dataset, I look into these associations while accounting for age, BMI, and other relevant characteristics.
+Here is a brief summary of the findings:
+Using resampled data from the 2011-2012 National Health and Nutrition Examination Survey (NHANES), 
+I looked into these associations while accounting for age and BMI. Following adjustment, I found 
+no statistically significant association between total testosterone concentrations and self-reported 
+diabetes. While physical activity remained negatively associated with the odds of self-reported diabetes, 
+the strength of this association was sensitive to the inclusion of repeated observations.
+
+![Predicted probability of self-reported diabetes by total testosterone and recreational activity for men aged 46 with a BMI of 28.](man/figures/nhanes-predictions.png)
+
+To see the entire analysis, you can direct your attention to [this page](https://austinco03.github.io/finalproject/articles/nhanes.html).
 
 ## relevant links:
 

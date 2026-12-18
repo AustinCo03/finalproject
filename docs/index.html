@@ -11,8 +11,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="BST 260 | Investigating public health outcomes">
-<meta name="description" content="final project for bst 260, specifics still to be determined.">
-<meta property="og:description" content="final project for bst 260, specifics still to be determined.">
+<meta name="description" content="Presents two analyses of public health data for BST 260. The first uses outbreak reports to examine how often investigators document a confirmed cause across different food categories. The second uses data from the National Health and Nutrition Examination Survey to examine how total testosterone and recreational physical activity are associated with self-reported diabetes among adult men.">
+<meta property="og:description" content="Presents two analyses of public health data for BST 260. The first uses outbreak reports to examine how often investigators document a confirmed cause across different food categories. The second uses data from the National Health and Nutrition Examination Survey to examine how total testosterone and recreational physical activity are associated with self-reported diabetes among adult men.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -35,8 +35,9 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/proposal.html">BST 260 Final Project Proposal</a></li>
-    <li><a class="dropdown-item" href="articles/waterborne.html">Food Category and Etiology Confirmation in U.S. Foodborne Disease Outbreaks</a></li>
+<li><a class="dropdown-item" href="articles/nhanes.html">testosterone, physical activity, and diabetes among adult men</a></li>
+    <li><a class="dropdown-item" href="articles/proposal.html">BST 260 Final Project Proposal</a></li>
+    <li><a class="dropdown-item" href="articles/waterborne.html">food category and etiology confirmation in U.S. foodborne disease outbreaks</a></li>
   </ul>
 </li>
       </ul>
@@ -53,27 +54,40 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="bst-260-final-project---investigating-public-health-outcomes">BST 260 final project - Investigating public health outcomes<a class="anchor" aria-label="anchor" href="#bst-260-final-project---investigating-public-health-outcomes"></a>
+<div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
 </h1></div>
+<div class="section level2">
+<h2 id="investigating-public-health-outcomes">investigating public health outcomes<a class="anchor" aria-label="anchor" href="#investigating-public-health-outcomes"></a>
+</h2>
 <p><strong>Austin Cortes</strong></p>
 <p><a href="https://austinco03.github.io/finalproject/">AustinCo03.github.io/finalproject</a></p>
 <p>BST 260, fall 2026</p>
-<div class="section level2">
-<h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
-</h2>
-<p>This project aims to explore two public health questions using publicly available datasets from the CDC. With the skills and strategies I have learned in BST 260, as well as some from other classes, I investigate foodborne disease outbreak etiology and the prevalence of diabetes among adult men.</p>
 </div>
 <div class="section level2">
-<h2 id="id_1-foodborne-disease-outbreaks">1. Foodborne disease outbreaks<a class="anchor" aria-label="anchor" href="#id_1-foodborne-disease-outbreaks"></a>
+<h2 id="overview">overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
-<p>How often do outbreak investigators document a confirmed cause, and does this differ by food category? Among 5,766 reported U.S. foodborne outbreaks with a single identified food category from 1998 to 2023, 62.6% had a documented confirmed cause. The odds of confirmation varied by food category after accounting for year, outbreak size, and geographic region.</p>
-<p><a href="https://austinco03.github.io/finalproject/articles/waterborne.html">Read the outbreak analysis</a> to see why the comparison between sprouts and fish changed after adjustment and how missing reports affected the results.</p>
+<p>The aim of this project is to explore two public health questions using the “waterborne” and “NHANES” public datasets. With hopes of presenting an adequate culmination of knowledge gained in the last semester, I investigate foodborne disease outbreak etiology and the prevalence of diabetes among adult men.</p>
+</div>
+<div class="section level2">
+<h2 id="id_1-foodborne-disease-outbreaks">1. foodborne disease outbreaks<a class="anchor" aria-label="anchor" href="#id_1-foodborne-disease-outbreaks"></a>
+</h2>
+<p>For the waterborne dataset, I started with the following question:</p>
+<p>“How often do outbreak investigators document a confirmed cause, and does this differ by food category?”</p>
+<p>Here is a brief summary of the findings: Among 5,766 reported U.S. foodborne outbreaks with a single identified food category from 1998 to 2023, 62.6% had a documented confirmed cause. The odds of confirmation varied by food category after accounting for year, outbreak size, and geographic region.</p>
+<div class="float">
+<img src="reference/figures/outbreak-odds-ratios.png" alt="Unadjusted and adjusted odds ratios for confirmation of an outbreak cause by food category, with fish as the reference group and 95% confidence intervals."><div class="figcaption">Unadjusted and adjusted odds ratios for confirmation of an outbreak cause by food category, with fish as the reference group and 95% confidence intervals.</div>
+</div>
+<p>To see the entire analysis, you can direct your attention to <a href="https://austinco03.github.io/finalproject/articles/waterborne.html">this page</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="id_2-testosterone-physical-activity-and-diabetes">2. testosterone, physical activity, and diabetes<a class="anchor" aria-label="anchor" href="#id_2-testosterone-physical-activity-and-diabetes"></a>
 </h2>
-<p>Question of interest: Among US adult men, how are serum testosterone concentrations and physical activity associated with the odds of self-reported diabetes?</p>
-<p>Using the NHANES dataset, I look into these associations while accounting for age, BMI, and other relevant characteristics.</p>
+<p>For the NHANES dataset, I started with the following question: “Among adult men, how are serum testosterone concentrations and physical activity associated with the odds of self-reported diabetes?”</p>
+<p>Here is a brief summary of the findings: Using resampled data from the 2011-2012 National Health and Nutrition Examination Survey (NHANES), I looked into these associations while accounting for age and BMI. Following adjustment, I found no statistically significant association between total testosterone concentrations and self-reported diabetes. While physical activity remained negatively associated with the odds of self-reported diabetes, the strength of this association was sensitive to the inclusion of repeated observations.</p>
+<div class="float">
+<img src="reference/figures/nhanes-predictions.png" alt="Predicted probability of self-reported diabetes by total testosterone and recreational activity for men aged 46 with a BMI of 28."><div class="figcaption">Predicted probability of self-reported diabetes by total testosterone and recreational activity for men aged 46 with a BMI of 28.</div>
+</div>
+<p>To see the entire analysis, you can direct your attention to <a href="https://austinco03.github.io/finalproject/articles/nhanes.html">this page</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="relevant-links">relevant links:<a class="anchor" aria-label="anchor" href="#relevant-links"></a>
@@ -118,7 +132,7 @@
 <div class="developers">
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li>Austin Cortes <br><small class="roles"> Author, maintainer </small> <a href="https://orcid.org/0000-0002-1825-0097" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>Austin Cortes <br><small class="roles"> Author, maintainer </small>   </li>
 </ul>
 </div>
 

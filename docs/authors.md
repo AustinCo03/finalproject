@@ -3,20 +3,20 @@
 ## Authors
 
 - **Austin Cortes**. Author, maintainer.
-  [](https://orcid.org/0000-0002-1825-0097)
 
 ## Citation
 
 Source:
 [`DESCRIPTION`](https://github.com/AustinCo03/finalproject/blob/HEAD/DESCRIPTION)
 
-Cortes A (2026). *finalproject: Austin Cortes bst260 final project tbd*.
-R package version 0.0.2, <https://github.com/AustinCo03/finalproject>.
+Cortes A (2026). *finalproject: Foodborne Outbreak Investigations and
+Self-Reported Diabetes in Adult Men*. R package version 0.0.2,
+<https://austinco03.github.io/finalproject/>.
 
 @Manual{,\
-  title = {finalproject: Austin Cortes bst260 final project tbd},\
+  title = {finalproject: Foodborne Outbreak Investigations and Self-Reported Diabetes in Adult Men},\
   author = {Austin Cortes},\
   year = {2026},\
   note = {R package version 0.0.2},\
-  url = {https://github.com/AustinCo03/finalproject},\
+  url = {https://austinco03.github.io/finalproject/},\
 }

@@ -1,19 +1,34 @@
 Package: finalproject
-Title: Austin Cortes bst260 final project tbd
+Title: Foodborne Outbreak Investigations and Self-Reported Diabetes in Adult Men
 Version: 0.0.2
 Authors@R:
     person(given = "Austin",
            family = "Cortes",
            role = c("aut", "cre"),
-           email = "austincortes@hsph.harvard.edu",
-           comment = c(ORCID = "0000-0002-1825-0097"))
-Description: final project for bst 260, specifics still to be determined.
+           email = "austincortes@hsph.harvard.edu")
+Description: Presents two analyses of public health data for BST 260.
+    The first uses outbreak reports to examine how often investigators
+    document a confirmed cause across different food categories.
+    The second uses data from the National Health and Nutrition Examination
+    Survey to examine how total testosterone and recreational physical
+    activity are associated with self-reported diabetes among adult men.
 Depends: R (>= 4.5.0)
-Suggests: knitr, testthat, rmarkdown, pkgdown
+Suggests:
+    dplyr,
+    ggplot2,
+    knitr,
+    NHANES,
+    pkgdown,
+    quarto,
+    rmarkdown,
+    scales,
+    tidyr,
+    tidyverse
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8
-URL: https://github.com/AustinCo03/finalproject
+URL: https://austinco03.github.io/finalproject/,
+    https://github.com/AustinCo03/finalproject
 BugReports: https://github.com/AustinCo03/finalproject/issues
 Config/roxygen2/version: 8.1.1
 Roxygen: list(markdown=TRUE)

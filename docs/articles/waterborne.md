@@ -1,9 +1,8 @@
-# Food Category and Etiology Confirmation in U.S. Foodborne Disease Outbreaks
+# food category and etiology confirmation in U.S. foodborne disease outbreaks
 
-## Abstract
+## abstract
 
-When a foodborne outbreak is reported, how often can investigators
-confirm what caused it? I investigated whether the probability of
+With the waterborne dataset, I investigated whether the probability of
 documenting a confirmed cause differed across food categories using U.S.
 outbreak reports from 1998 to 2023. Of the 5,766 outbreaks with a single
 food category, 3,610 (62.6%) had at least one confirmed cause. Food
@@ -11,22 +10,21 @@ category remained associated with documented confirmation after
 accounting for calendar year, outbreak size, and geographic region
 ($`p < 0.001`$).
 
-Sprouts illustrate how the comparison changed after adjustment.
 Investigators documented a confirmed cause in 93.0% of outbreaks
-involving sprouts and 78.3% of those involving fish. After adjustment,
-the estimated odds ratio for sprouts relative to fish was 0.92 (95% CI
-0.30–2.88). The uncertainty in this estimate and the differences in
-missing information across categories made individual comparisons more
-difficult to interpret.
+involving sprouts and 78.3% of those involving fish. *However*,
+following adjustment, the estimated odds ratio for sprouts relative to
+fish was 0.92 (95% CI 0.30–2.88). The uncertainty in this estimate and
+the differences in missing information across categories made individual
+comparisons more difficult to interpret.
 
-## Background and Motivation
+## background and motivation
 
 Among U.S. foodborne outbreaks reported from 2009 to 2015 for which a
-single food category could be identified, fish was the most commonly
+single food category was identified, fish was the most commonly
 implicated category ([Dewey-Mattia et al. 2018](#ref-DeweyMattia2018)).
-This led me to wonder whether the food category implicated in an
-outbreak is also associated with how often investigators are able to
-confirm its cause.
+This led me to wonder if the food category implicated in an outbreak is
+also associated with how often investigators are able to confirm its
+cause.
 
 Previous research has also shown that states differ in the *types* of
 outbreaks they report. For instance, states with lower reporting rates
@@ -35,24 +33,25 @@ al. 2022](#ref-White2022)). Given that my analysis is restricted to
 outbreaks with a single identified food category, these differences may
 influence which outbreaks are included in my sample.
 
-## Data Source and Preparation
+## data and data “engineering”
 
-I used the `waterborne` dataset included in the `finalproject` package.
-It contains a snapshot of the [CDC National Outbreak Reporting System
-(NORS)
+The `waterborne` dataset contains a snapshot of the [CDC National
+Outbreak Reporting System (NORS)
 data](https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data).
 Local, state, and territorial health departments report information from
 outbreak investigations to the CDC, including the mode of transmission,
 suspected or confirmed causes, and number of illnesses ([Dewey-Mattia et
 al. 2018](#ref-DeweyMattia2018)). Each observation represents one
-reported outbreak, regardless of how many people became ill.
+reported outbreak, regardless of how many people affected.
 
-Although the dataset is named `waterborne`, it contains information on
+`waterborne` is a bit of a misnomer, as it contains information on
 outbreaks involving several different modes of transmission. I used the
 food categories defined by the Interagency Food Safety Analytics
-Collaboration (IFSAC). Among reported foodborne outbreaks assigned to a
-single category, does the probability of documenting a confirmed
-etiology (cause) vary by food category?
+Collaboration (IFSAC). So, the question I’m aiming to shed light on is:
+
+“Among reported foodborne outbreaks assigned to a single category, does
+the probability of documenting a confirmed etiology vary by food
+category?”
 
 Code
 
@@ -60,25 +59,18 @@ Code
 [`library`](https://rdrr.io/r/base/library.html)`(`[`tidyverse`](https://tidyverse.tidyverse.org)`)`\
 [`data`](https://rdrr.io/r/utils/data.html)`(``"waterborne"``, package ``=`` ``"finalproject"``)`
 
-I found the following when examining the structure of the dataset.
-
-- The dataset is a list of 66,713 lists, each a reported outbreak.
-- There are 23 distinct variables across all observations.
-- Even numerical values are stored as character strings.
-- Some outbreaks have multiple potential causative agents.
-
-I combined the reports into a single dataset and converted year, month,
-and number of illnesses to integers.
+The following combines the reports into a single dataset and converted
+year, month, and number of illnesses to integers.
 
 Code
 
 \
-`# make the dataset that will be used for analysis`\
+`# make the dataset to be used for analysis`\
 `outbreaks`` ``<-`` `[`bind_rows`](https://dplyr.tidyverse.org/reference/bind_rows.html)`(``waterborne``)`` ``|>`\
 `  `[`select`](https://dplyr.tidyverse.org/reference/select.html)`(``id ``=`` ``` `:id` ```, ``primary_mode``, ``ifsac_category``,`\
 `    ``etiology_status``, ``etiology``, ``year``, ``month``, ``state``,`\
 `    ``illnesses``, ``setting``)`` ``|>`\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`` ``# make the numerical variables actual numbers`\
+`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
 `    year ``=`` `[`as.integer`](https://rdrr.io/r/base/integer.html)`(``year``)``,`\
 `    month ``=`` `[`as.integer`](https://rdrr.io/r/base/integer.html)`(``month``)``,`\
 `    illnesses ``=`` `[`as.integer`](https://rdrr.io/r/base/integer.html)`(``illnesses``)`\
@@ -97,9 +89,9 @@ Code
     6 row-6g… Water        <NA>           Suspected       Unknown   1971     6 Verm…
     # ℹ 2 more variables: illnesses <int>, setting <chr>
 
-## Exploratory Data Analysis
+## exploratory data analysis
 
-### Dataset Overview
+### dataset overview
 
 Code
 
@@ -157,14 +149,14 @@ Notably, there is a considerable amount of missing data for
 `ifsac_category`. However, this variable is specific to foodborne
 outbreaks, so it is not unexpected that a large proportion of these
 values are missing. For clarity, I would like to investigate the extent
-of missingness among foodborne outbreaks specifically.
+of missingness among *foodborne* outbreaks specifically.
 
-### Distribution of Food Categories
+### distribution of food categories
 
 Code
 
 \
-`# foodborne outbreaks with a recorded IFSAC value`\
+`# foodborne outbreaks w/ a recorded IFSAC value`\
 `foodborne`` ``<-`` ``outbreaks`` ``|>`\
 `  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``primary_mode`` ``==`` ``"Food"``,`\
 `         ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``ifsac_category``)``)`\
@@ -210,12 +202,12 @@ Code
     10 Suspected;Suspected;Suspected     7
     # ℹ 21 more rows
 
-Of the 24,729 reported foodborne outbreaks, 12,005 have a non-missing
-value for `ifsac_category`. Of these, 5,939 (49.5%) are classified as
-`Multiple`, making it difficult to attribute these outbreaks to a single
-food category. Additionally, 300 outbreaks are classified as `N/A`.
+Of the 24,729 reported foodborne outbreaks, 12,005 are not missing for
+`ifsac_category`. Of these, 5,939 (49.5%) are classified as `Multiple`,
+which makes it difficult to attribute these outbreaks to a single food
+category. Additionally, 300 outbreaks are classified as `N/A`.
 
-### Investigation of Etiology Status
+### investigation of etiology status
 
 Looking at `etiology_status`, we can see that some outbreaks have
 multiple suspected or confirmed causative agents. I therefore needed to
@@ -224,7 +216,7 @@ define confirmation at the outbreak level.
 Code
 
 \
-`# just outbreaks with a single food category`\
+`# outbreaks with a single food category`\
 `foodborne_single`` ``<-`` ``foodborne`` ``|>`\
 `  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``!``ifsac_category`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`c`](https://rdrr.io/r/base/c.html)`(``"Multiple"``, ``"N/A"``)``)`\
 \
@@ -267,7 +259,7 @@ Code
 Code
 
 \
-`# check whether reports with missing status list a cause`\
+`# check whether reports with missing status have a cause`\
 `foodborne_single`` ``|>`\
 `  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(`[`is.na`](https://rdrr.io/r/base/NA.html)`(``etiology_status``)``)`` ``|>`\
 `  `[`count`](https://dplyr.tidyverse.org/reference/count.html)`(``etiology``, sort ``=`` ``TRUE``)`` ``|>`\
@@ -279,20 +271,16 @@ Code
     1 <NA>       975
 
 Excluding `Multiple` and `N/A` left 5,766 outbreaks across 24
-categories, or 23.3% of the 24,729 reported foodborne outbreaks. All 975
-outbreaks (16.9%) with a missing etiology status also had a missing
-etiology. From these data alone, I could not determine whether
-investigators were unable to identify a cause or whether that
-information was omitted from the report.
+categories, just 23.3% of the 24,729 reported foodborne outbreaks. A bit
+expectedly, all 975 outbreaks with a missing etiology status also had a
+missing etiology.
 
-### Defining the Analytical Sample
+### defining the sample
 
-I coded `confirmed` as 1 if *at least one* of the listed causes was
-confirmed. For instance, an outbreak with one suspected and one
-confirmed cause counted as a single confirmed outbreak. I coded reports
-with only suspected causes or a missing status as 0. Thus, the outcome
-measures whether the report documents a confirmed cause. I revisited the
-decision to include missing statuses in the sensitivity analysis.
+I ended up defining `confirmed` as 1 if *at least one* of the listed
+causes was confirmed. For instance, an outbreak with one suspected and
+one confirmed cause counted as a single confirmed outbreak. I defined
+reports with only suspected causes or a missing status as 0.
 
 Code
 
@@ -318,7 +306,7 @@ Code
     1         0  2156      0.374
     2         1  3610      0.626
 
-### Descriptive Statistics
+### descriptive statistics
 
 Of the 5,766 outbreaks, 3,610 (62.6%) had at least one confirmed cause.
 Of the remaining 2,156 outbreaks, 1,181 listed only suspected causes and
@@ -327,7 +315,7 @@ Of the remaining 2,156 outbreaks, 1,181 listed only suspected causes and
 Code
 
 \
-`# summary statistics by food category`\
+`# summ stats by food category`\
 `category_summary`` ``<-`` ``foodborne_final`` ``|>`\
 `  `[`group_by`](https://dplyr.tidyverse.org/reference/group_by.html)`(``ifsac_category``)`` ``|>`\
 `  `[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(`\
@@ -371,9 +359,10 @@ Code
     24 Grains-beans                214          55      0.257      61
 
 Given the considerable variation in sample sizes across food categories,
-I calculated exact 95% binomial confidence intervals for the proportion
-of outbreaks with a confirmed etiology within each food category using
-the [`binom.test()`](https://rdrr.io/r/stats/binom.test.html) function.
+I proceeded with exact 95% binomial confidence intervals for the
+proportion of outbreaks with a confirmed etiology within each food
+category using the
+[`binom.test()`](https://rdrr.io/r/stats/binom.test.html) function.
 
 Code
 
@@ -422,11 +411,11 @@ Code
 `  ``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![Documented confirmation ranged from 25.7% for grains-beans to 93.0%
-for sprouts. Categories with fewer outbreaks generally had wider
-intervals.](waterborne_files/figure-html/unnamed-chunk-10-1.png)
+![documented confirmation ranged from 25.7% for grains-beans to 93.0%
+for sprouts. categories with fewer outbreaks generally had wider
+intervals.](waterborne_files/figure-html/unnamed-chunk-9-1.png)
 
-Proportion of outbreaks with a documented confirmed etiology by IFSAC
+proportion of outbreaks with a documented confirmed etiology by IFSAC
 food category, with 95% binomial confidence intervals.
 
 From the figure above, we see that there is considerable variability in
@@ -442,12 +431,12 @@ reported outbreaks associated with fish, compared to only 57 associated
 with sprouts. As a result, some of these estimates are subject to
 considerably more uncertainty than others.
 
-### Missing Etiology Status by Food Category
+### missing etiology status by food category
 
 Code
 
 \
-`# proportion with missing etiology status by food category`\
+`# prop w/ missing etiology status by food category`\
 `missing_summary`` ``<-`` ``category_summary`` ``|>`\
 `  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
 `    prop_missing ``=`` ``missing`` ``/`` ``outbreaks`\
@@ -494,19 +483,15 @@ food categories with the lowest observed proportions of confirmed
 etiologies have relatively large proportions of missing etiology
 statuses.
 
-Since I coded missing statuses as 0, categories with more missing
-information have fewer opportunities to record a confirmation. For
-example, only 64 of the 117 crustacean outbreaks had a recorded status.
-The same 43 confirmed outbreaks represent 36.8% of all 117 reports but
-67.2% of those 64 reports. This difference motivated my first
-sensitivity analysis.
+Since I defined missing statuses as 0, categories with more missing
+information have fewer opportunities to record a confirmation.
 
-### Distribution of Potential Covariates
+### distribution of potential covariates
 
 Code
 
 \
-`# distribution of year and outbreak size`\
+`# dist of year and outbreak size`\
 `foodborne_final`` ``|>`\
 `  `[`select`](https://dplyr.tidyverse.org/reference/select.html)`(``year``, ``illnesses``)`` ``|>`\
 `  `[`summary`](https://rdrr.io/r/base/summary.html)`(``)`
@@ -632,13 +617,12 @@ Code
 The distribution of outbreak sizes is considerably right-skewed, with a
 mean of 20.7 illnesses and a median of only 6 illnesses per outbreak.
 Additionally, the median outbreak size varies across food categories.
-Given that larger outbreaks may receive more extensive investigations,
-it may be important to account for outbreak size in analysis.
+Something I think is important to note: larger outbreaks may receive
+more extensive investigations.
 
 The reported foodborne outbreaks included in this analysis span from
-1998 to 2023. Over such a span of time, changes in investigation and
-reporting practices are not unreasonable. As a result, accounting for
-calendar year seems to be a reasonable course of action.
+1998 to 2023. Over such a large interval, changes in investigation and
+reporting practices are not unreasonable.
 
 Code
 
@@ -671,20 +655,20 @@ Code
 `    labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Confirmed"``, ``"Missing"``)`\
 `  ``)`` ``+`\
 `  `[`labs`](https://ggplot2.tidyverse.org/reference/labs.html)`(`\
-`    title ``=`` ``"Etiology Confirmation and Missingness Over Time"``,`\
+`    title ``=`` ``"etiology confirmation and missingness over time"``,`\
 `    x ``=`` ``"Year"``,`\
-`    y ``=`` ``"Proportion of Outbreaks"``,`\
-`    color ``=`` ``"Etiology Status"`\
+`    y ``=`` ``"proportion of outbreaks"``,`\
+`    color ``=`` ``"etiology status"`\
 `  ``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`` ``+`\
 `  `[`theme`](https://ggplot2.tidyverse.org/reference/theme.html)`(``legend.position ``=`` ``"bottom"``)`
 
-![Documented confirmation rose from 42.4% to 80.4% between 1998 and
-2023. Missing status declined from 41.0% to
-4.3%.](waterborne_files/figure-html/unnamed-chunk-15-1.png)
+![documented confirmation rose from 42.4% to 80.4% between 1998 and
+2023. missing status declined from 41.0% to
+4.3%.](waterborne_files/figure-html/unnamed-chunk-14-1.png)
 
-Each percentage uses all outbreaks in the analytical sample for that
-year as its denominator. The remaining outbreaks had only suspected
+each percentage uses all outbreaks in the analytical sample for that
+year as its denominator. the remaining outbreaks had only suspected
 causes.
 
 From the figure above, we see the proportion of outbreaks with a
@@ -695,13 +679,12 @@ outbreaks with a missing status have been classified as having no
 documented confirmation, it is possible that some of the increase we see
 may reflect changes in reporting practices.
 
-### Geographic Region
+### geographic region
 
-Given the considerable variation in the number of reported outbreaks
-across states, I grouped the states into the four [U.S. Census Bureau
-regions](https://www.census.gov/programs-surveys/geography/about/glossary.html).
-I included the District of Columbia in the South and retained Puerto
-Rico, Guam, and multistate outbreaks as separate categories.
+Similar to as we have done in earlier class examples/problem sets, I
+grouped the states into the four region. I included the District of
+Columbia in the South and retained Puerto Rico, Guam, and multistate
+outbreaks as separate categories.
 
 Code
 
@@ -739,33 +722,33 @@ Code
     6 South            1634          0.462        0.293
     7 West             1687          0.611        0.111
 
-Among the four Census regions, the proportion of outbreaks with a
-documented confirmed etiology ranged from 46.2% in the South to 74.1% in
-the Northeast. Additionally, 99.0% of the 490 multistate outbreaks had a
+Among the four regions, the proportion of outbreaks with a documented
+confirmed etiology ranged from 46.2% in the South to 74.1% in the
+Northeast. Additionally, 99.0% of the 490 multistate outbreaks had a
 documented confirmed etiology.
 
-## Statistical Analysis
+## statistical analysis
 
-Given the binary outcome, I used logistic regression to investigate the
-association between food category and the odds of documented
-confirmation. I chose fish as the reference category, as it had the
-largest number of outbreaks (1,067). I first fit an unadjusted model and
-then added calendar year, outbreak size, and geographic region in
-succession.
+Since the outcome is binary, I chose to use logistic regression to
+investigate the association between food category and the odds of
+documented confirmation. I chose fish as the reference category, as it
+had the largest number of outbreaks (1,067). I first fit an unadjusted
+model and then added calendar year, outbreak size, and geographic region
+in succession.
 
 I treated calendar year as a categorical variable to allow the odds of
-confirmation to vary freely from year to year. I used the base 2
-logarithm of outbreak size so that a one-unit increase corresponds to a
-doubling of the number of illnesses. In the fully adjusted model, each
-food category is compared with fish for outbreaks in the same year and
-geographic group with the same number of illnesses.
+confirmation to vary from year to year. I used a logarithm of outbreak
+size so that a one-unit increase corresponds to a *doubling* of the
+number of illnesses. In the fully adjusted model, each food category is
+compared with fish for outbreaks in the same year and geographic group
+with the same number of illnesses.
 
-### Logistic Regression Models
+### logistic regression models
 
 Code
 
 \
-`# set the reference categories`\
+`# reference categories`\
 `model_data`` ``<-`` ``foodborne_final`` ``|>`\
 `  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
 `    ifsac_category ``=`` `[`relevel`](https://rdrr.io/r/stats/relevel.html)`(`[`factor`](https://rdrr.io/r/base/factor.html)`(``ifsac_category``)``, ref ``=`` ``"Fish"``)``,`\
@@ -785,12 +768,12 @@ Code
 `m2`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``confirmed`` ``~`` ``ifsac_category`` ``+`` ``year``,`\
 `          family ``=`` ``binomial``, data ``=`` ``model_data``)`\
 \
-`# additionally adjusting for outbreak size`\
+`# also adjusting for outbreak size`\
 `m3`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``confirmed`` ``~`` ``ifsac_category`` ``+`` ``year`` ``+`\
 `            `[`log2`](https://rdrr.io/r/base/Log.html)`(``illnesses``)``,`\
 `          family ``=`` ``binomial``, data ``=`` ``model_data``)`\
 \
-`# additionally adjusting for geographic region`\
+`# also adjusting for geographic region`\
 `m4`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``confirmed`` ``~`` ``ifsac_category`` ``+`` ``year`` ``+`\
 `            `[`log2`](https://rdrr.io/r/base/Log.html)`(``illnesses``)`` ``+`` ``region``,`\
 `          family ``=`` ``binomial``, data ``=`` ``model_data``)`
@@ -843,20 +826,19 @@ Code
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-## Results
+## results
 
-The likelihood ratio test provided strong evidence that the odds of
-documented confirmation differed across food categories after adjustment
-($`G^2 = 719.34`$, 23 degrees of freedom, $`p < 0.001`$). This test
-considers all 23 food category coefficients together. I then examined
-the individual comparisons with fish.
+The likelihood ratio test (LRT) provided strong evidence that the odds
+of documented confirmation differed across food categories after
+adjustment ($`G^2 = 719.34`$, 23 degrees of freedom, $`p < 0.001`$).
+This test considers all 23 food category coefficients together. I then
+examined the individual comparisons with fish.
 
-### Unadjusted and Adjusted Odds Ratios
+### enadjusted and adjusted odds ratios
 
 An odds ratio (OR) below 1 indicates lower odds of documented
 confirmation than for fish. I exponentiated the estimated logistic
-regression coefficients and their 95% Wald confidence limits to obtain
-ORs and their confidence intervals (CIs).
+regression coefficients to obtain ORs.
 
 Code
 
@@ -993,13 +975,13 @@ Code
 `    breaks ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.025``, ``0.05``, ``0.1``, ``0.25``, ``0.5``, ``1``, ``2``, ``5``, ``10``)`\
 `  ``)`` ``+`\
 `  `[`scale_color_manual`](https://ggplot2.tidyverse.org/reference/scale_manual.html)`(`\
-`    values ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Unadjusted"`` ``=`` ``"grey"``,`\
-`               ``"Adjusted"`` ``=`` ``"steelblue"``)`\
+`    values ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"unadjusted"`` ``=`` ``"grey"``,`\
+`               ``"adjusted"`` ``=`` ``"steelblue"``)`\
 `  ``)`` ``+`\
 `  `[`labs`](https://ggplot2.tidyverse.org/reference/labs.html)`(`\
-`    title ``=`` ``"Odds Ratios for Documented Etiology Confirmation"``,`\
-`    subtitle ``=`` ``"Reference category: Fish"``,`\
-`    x ``=`` ``"Odds Ratio (log scale)"``,`\
+`    title ``=`` ``"odds ratios for documented etiology confirmation"``,`\
+`    subtitle ``=`` ``"reference category: fish"``,`\
+`    x ``=`` ``"odds ratio (log scale)"``,`\
 `    y ``=`` ``NULL``,`\
 `    color ``=`` ``NULL`\
 `  ``)`` ``+`\
@@ -1009,15 +991,22 @@ Code
 `    panel.grid.minor ``=`` `[`element_blank`](https://ggplot2.tidyverse.org/reference/element.html)`(``)`\
 `  ``)`
 
+    Warning: No shared levels found between `names(values)` of the manual scale and the
+    data's colour values.
+    No shared levels found between `names(values)` of the manual scale and the
+    data's colour values.
+    No shared levels found between `names(values)` of the manual scale and the
+    data's colour values.
+
 ![Forest plot of 23 comparisons with fish. Grains-beans had the lowest
 adjusted odds ratio. The estimate for sprouts moved close to one after
-adjustment.](waterborne_files/figure-html/unnamed-chunk-22-1.png)
+adjustment.](waterborne_files/figure-html/unnamed-chunk-21-1.png)
 
-Unadjusted and adjusted ORs with 95% Wald CIs for documented etiology
+unadjusted and adjusted ORs with 95% Wald CIs for documented etiology
 confirmation (fish as the reference category).
 
 From the figure above, we see that adjustment for calendar year,
-outbreak size, and geographic region resulted in a decrease in the
+outbreak size, and geographic region resulted in a *decrease* in the
 estimated OR for each of the 23 food categories relative to fish. Of
 these 23 categories, 17 had adjusted 95% confidence intervals that fell
 entirely below 1.
@@ -1029,7 +1018,7 @@ outbreaks associated with grains-beans had approximately 95.9% lower
 odds of having a documented confirmed etiology compared to outbreaks
 associated with fish (OR 0.041, 95% CI 0.028–0.060).
 
-### Changes Following Adjustment
+### changes following adjustment
 
 Sprouts had the highest observed proportion of outbreaks with a
 confirmed cause (53 of 57). The unadjusted OR relative to fish was 3.681
@@ -1085,9 +1074,8 @@ Code
     23 Vegetable Row Crops        0.673 0.535     0.222          0.156
 
 Adding outbreak size decreased the estimated OR for every food category
-relative to fish. For sprouts, the OR fell from 3.57 to 1.60 at this
-step. The median outbreak involved 20 illnesses for sprouts and only 3
-for fish.
+relative to fish. For sprouts, the OR fell from 3.57 to 1.60. The median
+outbreak involved 20 illnesses for sprouts and only 3 for fish.
 
 Adding geographic region further reduced the OR for sprouts to 0.92 and
 the OR for nuts-seeds from 0.50 to 0.11. Since 485 of the 490 multistate
@@ -1143,21 +1131,19 @@ Code
 Multistate outbreaks accounted for 34 of 57 outbreaks involving sprouts
 (59.6%) and 25 of 33 involving nuts-seeds (75.8%), compared with 15 of
 1,067 involving fish (1.4%). All 59 multistate outbreaks involving
-sprouts or nuts-seeds had a documented confirmed cause.
+sprouts or nuts-seeds had a documented *confirmed cause*.
 
-### Sensitivity Analysis
+### sensitivity analysis
 
-I refit the adjusted model twice. First, I restricted the analysis to
-the 4,791 outbreaks with a recorded etiology status. This comparison
-asks how often a cause was confirmed among reports that listed a
-suspected or confirmed cause. Second, I excluded the 490 multistate
-outbreaks from the original sample, leaving 5,276 outbreaks. I kept
-reports with missing status in this second analysis.
+I refit the adjusted model twice. First, restricting to the 4,791
+outbreaks with a recorded etiology status. Second, excluding the 490
+multistate outbreaks from the original sample, leaving 5,276 outbreaks.
+I kept reports with missing status in this second analysis.
 
 Code
 
 \
-`# exclude outbreaks with missing etiology status`\
+`# exclude outbreaks w/ missing etiology status`\
 `m5`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``confirmed`` ``~`` ``ifsac_category`` ``+`` ``year`` ``+`\
 `            `[`log2`](https://rdrr.io/r/base/Log.html)`(``illnesses``)`` ``+`` ``region``,`\
 `          family ``=`` ``binomial``,`\
@@ -1222,11 +1208,11 @@ checked the confidence intervals for these four comparisons with fish.
 Code
 
 \
-`# compare the intervals for the four estimates that crossed 1`\
+`# intervals for the four estimates that crossed 1`\
 `or_known`` ``<-`` `[`exp`](https://rdrr.io/r/base/Log.html)`(`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``OR ``=`` `[`coef`](https://rdrr.io/r/stats/coef.html)`(``m5``)``, `[`confint.default`](https://rdrr.io/r/stats/confint.html)`(``m5``)``)``)`\
 `or_known`` ``<-`` ``or_known``[`[`rownames`](https://rdrr.io/r/base/colnames.html)`(``or_adj``)``, ``]`\
 \
-`# identify estimates on opposite sides of 1`\
+`# estimates on opposite sides of 1`\
 `crossed`` ``<-`` ``(``or_adj``[``, ``"OR"``]`` ``<`` ``1`` ``&`` ``or_known``[``, ``"OR"``]`` ``>`` ``1``)`` ``|`\
 `           ``(``or_adj``[``, ``"OR"``]`` ``>`` ``1`` ``&`` ``or_known``[``, ``"OR"``]`` ``<`` ``1``)`\
 [`round`](https://rdrr.io/r/base/Round.html)`(``or_adj``[``crossed``, ``]``, ``3``)`
@@ -1249,24 +1235,21 @@ Code
     ifsac_categorySprouts               2.471 0.322 18.977
 
 For eggs, other aquatic animals, other meat, and sprouts, the 95% CIs
-included 1 in both analyses. For instance, the OR for sprouts increased
-from 0.92 to 2.47, but the interval in the restricted sample ranged from
-0.32 to 18.98. With so much uncertainty, the direction of this
-association is difficult to determine.
+included 1 in both analyses. The interval in the restricted sample
+ranged from 0.32 to 18.98. With so much uncertainty, the direction of
+this association is difficult to determine.
 
 Excluding multistate outbreaks had relatively little impact on most
 estimates. For example, the OR for sprouts changed from 0.923 to 0.893,
-and the OR for grains-beans changed from 0.041 to 0.040. The primary
-model already accounted for multistate status as a separate geographic
-group.
+and the OR for grains-beans changed from 0.041 to 0.040.
 
-I repeated the overall likelihood ratio test for food category within
-each restricted sample.
+I repeated the overall LRT for food category within each restricted
+sample.
 
 Code
 
 \
-`# reduced model for reports with a recorded status`\
+`# reduced model for reports w/ a recorded status`\
 `m5_reduced`` ``<-`` `[`update`](https://rdrr.io/r/stats/update.html)`(``m5``, ``.`` ``~`` ``.`` ``-`` ``ifsac_category``)`\
 \
 `# reduced model for reports excluding multistate outbreaks`\
@@ -1305,7 +1288,7 @@ restricted samples ($`G^2 = 450.54`$ after excluding missing statuses
 and $`G^2 = 720.35`$ after excluding multistate outbreaks, each with 23
 degrees of freedom and $`p < 0.001`$).
 
-### Model Diagnostics
+### model diagnostics
 
 I assumed that each doubling of outbreak size was associated with the
 same change in the log odds of confirmation. To check for curvature, I
@@ -1328,8 +1311,7 @@ Code
     2      5709     5923.9  1 1.6623e-06    0.999
 
 The quadratic term did little to improve model fit ($`p = 0.999`$), so I
-retained the simpler model. This check addresses quadratic curvature
-only.
+chose to continue with the more parsimonious model.
 
 I also used Cook’s distance to identify the observation with the
 greatest estimated influence on the fitted model. I then refit the model
@@ -1381,10 +1363,10 @@ Code
 The largest Cook’s distance was 0.010. The report involved one of only
 14 outbreaks in the Other Aquatic Animals category. Omitting it changed
 that category’s OR from 0.98 to 2.02, while the other 22 ORs changed by
-less than 0.01 each. I kept this report in the primary analysis since I
-had no evidence that it was recorded incorrectly.
+*less than 0.01 each*. I kept this report in the primary analysis since
+there seems to be no evidence that it was recorded incorrectly.
 
-## Discussion and Limitations
+## discussion and limitations
 
 Among reported outbreaks with a single identified food category, the
 odds of documenting a confirmed cause differed by category even after
@@ -1393,48 +1375,19 @@ between grains-beans and fish was particularly consistent. The adjusted
 OR was 0.041 in the primary analysis, 0.048 when I excluded outbreaks
 with missing statuses, and 0.040 when I excluded multistate outbreaks.
 
-I was initially surprised that sprouts had the highest observed
+Initially, I was a bit surprised that sprouts had the highest observed
 proportion of confirmed causes, yet the adjusted OR relative to fish was
 close to 1. The outbreaks involving these two foods differed
 considerably in size and in how often they involved multiple states. The
 adjusted analysis compares outbreaks with similar characteristics. Only
 23 outbreaks involving sprouts occurred in a single jurisdiction. The
 wide interval for sprouts leaves room for both lower and higher odds of
-confirmation relative to fish. The changes in the ORs alone cannot
-establish why the estimates differed.
+confirmation relative to fish.
 
-### Who is represented in this analysis?
-
-Only 5,766 of the 24,729 foodborne outbreaks in the dataset had a single
-identified food category. An investigation that identifies the food
-involved may also be more likely to identify a cause. Additionally,
-reporting practices vary across states ([White et al.
-2022](#ref-White2022)). Grouping states into regions cannot account for
-all of these differences. Consequently, my findings apply most directly
-to reported outbreaks with a single identified food category. These data
-cannot tell us how likely someone is to become ill after eating a
-particular food.
-
-### What does a missing status mean?
-
-For the 975 outbreaks with missing status, I could not distinguish a
-cause that investigators never confirmed from one that was confirmed but
-never recorded. This distinction is especially important when comparing
-categories with very different proportions of missing etiology statuses.
 Restricting the analysis to recorded statuses changes which outbreaks
 are included and may introduce selection bias. A useful next step would
 be to determine whether the original investigation records distinguish
 these two situations.
-
-### Precision and interpretation
-
-I treated outbreaks as independent observations and assumed a common
-food category association across years, outbreak sizes, and geographic
-groups. Reports from the same jurisdiction may share investigation
-practices, which could affect the precision of the estimates. Some food
-categories were also represented by very few outbreaks, as illustrated
-by the influence of one report on the estimate for Other Aquatic
-Animals.
 
 I made 23 comparisons with fish and did not adjust the individual
 confidence intervals for multiple comparisons. I therefore place more

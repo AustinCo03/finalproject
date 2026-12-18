@@ -2,9 +2,10 @@ pandoc: '3.14'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  nhanes: nhanes.html
   proposal: proposal.html
   waterborne: waterborne.html
-last_built: 2026-12-15T00:10Z
+last_built: 2026-12-18T21:55Z
 urls:
   reference: https://austinco03.github.io/finalproject/reference
   article: https://austinco03.github.io/finalproject/articles
